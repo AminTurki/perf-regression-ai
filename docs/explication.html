@@ -1,0 +1,256 @@
+<title>Sujet 11 — Perf & Régressions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column, RTL darija with LTR technical terms; a "load-test report" look — graph-paper ground, ink-blue accent, amber for regressions */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --fg:#1b2330; --muted:#5b6678; --line:#dfe3ea;
+  --accent:#2747c7; --accent-soft:#e6ebfb; --warn:#c2620a; --warn-soft:#fbeedd; --ok:#1d7a4a; --ok-soft:#e1f2e8;
+  --grid:rgba(39,71,199,.05);
+  --f-ar:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --f-head:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --paper:#181e28; --fg:#e6eaf1; --muted:#9aa5b6; --line:#2a3342;
+  --accent:#8ea4ff; --accent-soft:#1f2946; --warn:#f0a35a; --warn-soft:#3a2a17; --ok:#6fd39b; --ok-soft:#173226;
+  --grid:rgba(142,164,255,.05); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --paper:#181e28; --fg:#e6eaf1; --muted:#9aa5b6; --line:#2a3342;
+  --accent:#8ea4ff; --accent-soft:#1f2946; --warn:#f0a35a; --warn-soft:#3a2a17; --ok:#6fd39b; --ok-soft:#173226;
+  --grid:rgba(142,164,255,.05); color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ar);font-size:1.02rem;line-height:1.85;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:2.4rem}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem)}
+h2{font-size:1.45rem;display:flex;gap:.6rem;align-items:baseline}
+h2 .tag{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);letter-spacing:.06em}
+h3{font-size:1.08rem;margin-top:.4rem}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:1rem}
+.fr{font-family:var(--f-mono);font-size:.88em;direction:ltr;unicode-bidi:isolate;background:var(--accent-soft);color:var(--accent);padding:0 .35em;border-radius:4px}
+.muted{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:.8rem;padding-bottom:1.4rem;border-bottom:2px solid var(--fg)}
+.eyebrow{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;color:var(--muted);direction:ltr;text-align:right}
+.lead{font-size:1.12rem}
+.callout{background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--accent);padding:1rem 1.2rem;border-radius:6px}
+.callout.warn{border-inline-start-color:var(--warn);background:var(--warn-soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.step b{font-family:var(--f-mono);color:var(--accent);direction:ltr;text-align:right}
+.step.key{border-color:var(--warn)}
+.step.key b{color:var(--warn)}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{padding:.55rem .8rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;width:2.5rem;color:var(--muted)}
+tr.me td{background:var(--warn-soft);font-weight:700}
+tr.me td.n{color:var(--warn)}
+tr:last-child td{border-bottom:0}
+.ltr{direction:ltr;text-align:left}
+ul,ol{margin:0;padding-inline-start:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.7rem}
+.gloss div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;min-width:0}
+.gloss dt{font-family:var(--f-mono);font-weight:600;color:var(--accent);direction:ltr;text-align:right}
+.gloss dd{margin:.2rem 0 0}
+dl{margin:0}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+figcaption{font-size:.88rem;color:var(--muted)}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:520px;height:auto}
+.chart text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+pre.mermaid{direction:ltr;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem;overflow-x:auto;margin:0}
+.grade{display:flex;flex-direction:column;gap:.55rem}
+.grade .row{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem;gap:.8rem;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:.25rem}
+.bar i{display:block;height:100%;background:var(--accent)}
+.grade .pct{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:left;direction:ltr}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.75rem;padding:.05rem .5rem;border-radius:99px;direction:ltr}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+code{font-family:var(--f-mono);font-size:.88em}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar-TN">
+
+<header>
+  <div class="eyebrow">PROJETS TEST LOGICIEL ASSISTÉ PAR IA · 3ᵉ GI · SUJET 11</div>
+  <h1>شنوة مطلوب في الـ PDF، وكيفاش نخدموا السوجي 11</h1>
+  <p class="lead">الملف فيه كاتالوغ متاع 12 سوجي، الكل يدخّلوا الـ IA في الـ <span class="fr">test logiciel</span>. هوني نفسّرلك الـ PDF الكل من الأول للآخر، وبعد نركّز على السوجي متاعنا: <b>تحليل نتائج الـ performance واكتشاف الـ régressions</b>.</p>
+</header>
+
+<section>
+  <h2><span class="tag">§1</span> الفكرة العامة متاع المشروع</h2>
+  <p>في كل سوجي، عندك <b>outil de test حقيقي</b> هو الأساس، والـ IA (LLM ولا agents) هي المحرّك اللي يولّد ولا يحلّل. يعني موش IA وحدها: لازم ديما تخرج نتيجة تتنفّذ ولا تتصدّر في outil حقيقي.</p>
+  <p>كل سوجي يتبّع نفس الدورة متاع 3 مراحل:</p>
+  <div class="steps">
+    <div class="step"><b>1 · Générer</b><span>الـ IA تولّد حاجة بـ <span class="fr">prompt engineering</span> وسورتي منظّمة (JSON, YAML, Gherkin, code…).</span></div>
+    <div class="step"><b>2 · Exécuter / Exporter</b><span>النتيجة تتنفّذ ولا تتحطّ في outil حقيقي: framework de test، outil de gestion، outil de perf، CI.</span></div>
+    <div class="step key"><b>3 · Évaluer</b><span>تقيس جودة اللي ولّدتو الـ IA: métriques، نسبة الغلطات، الحدود، والوقت اللي ربحتو مقارنة بوقت التصليح.</span></div>
+  </div>
+  <div class="callout warn">الأستاذ قال صراحة إنّو <b>المرحلة 3 هي الأهم</b>: يحب يشوفك تنقد الـ IA، موش تثق فيها عمياني. الـ démo في الآخر لازم تورّي هالتقييم.</div>
+</section>
+
+<section>
+  <h2><span class="tag">§2</span> شنوة عندك حرية فيه</h2>
+  <ul>
+    <li><b>الـ outils:</b> اللي مكتوبين في كل سوجي مجرّد اقتراحات (<span class="fr">pistes</span>). تنجم تختار غيرهم، أما لازم تبرّر علاش.</li>
+    <li><b>الموديل:</b> LLM في الـ cloud (GPT, Gemini…) ولا موديل local (Ollama…).</li>
+    <li><b>الأرشيتكتور:</b> agent واحد، ولا <span class="fr">multi-agents</span>، بـ framework ولا بلاش. حتى حاجة موش مفروضة، المهم تبرّرها في الرابور.</li>
+    <li>تنجم تقترح <span class="fr">variante</span> متاع سوجي، بشرط الأستاذ يوافق.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="tag">§3</span> الـ 12 سوجي باختصار</h2>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>N°</th><th>السوجي</th><th>شنوة فيه بالضبط</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Tests unitaires Python + mutation testing</td><td>الـ IA تكتب tests، تقيس بالـ coverage والـ mutants، والـ mutants اللي عاشو ترجعهم للـ IA باش تقوّي الـ tests. Bonus: localisation de défauts (Tarantula/Ochiai).</td></tr>
+      <tr><td class="n">2</td><td>Tests d'intégration</td><td>tests للتفاعل بين modules/services بالـ mocks وبيئة معزولة (Docker, Testcontainers).</td></tr>
+      <tr><td class="n">3</td><td>Réparation de tests cassés</td><td>بعد refactoring، الـ IA تقرا الـ diff وتصلّح الـ test، وتفرّق بين test قديم وبين bug حقيقي.</td></tr>
+      <tr><td class="n">4</td><td>Tests E2E web</td><td>scripts Playwright/Selenium بـ sélecteurs ثابتين، وتتأقلم كي يتبدّل الـ UI.</td></tr>
+      <tr><td class="n">5</td><td>Tests d'API depuis OpenAPI</td><td>من الـ spec، تولّد cas passants، cas limites، و erreurs 4xx/5xx، مع vérification du schéma.</td></tr>
+      <tr><td class="n">6</td><td>Sécurité d'API</td><td>payloads (injections، contrôle d'accès…) على app vulnérable expres، وتقارن مع ZAP/Burp.</td></tr>
+      <tr><td class="n">7</td><td>Cas de test depuis exigences</td><td>partitions d'équivalence، valeurs limites، tables de décision، وتصدير لـ TestLink/Squash/Xray.</td></tr>
+      <tr><td class="n">8</td><td>BDD Gherkin</td><td>user stories ← fichiers <code>.feature</code> + step definitions يتنفّذو.</td></tr>
+      <tr><td class="n">9</td><td>Traçabilité + priorisation</td><td>matrice exigences↔tests↔résultats، وترتيب الـ tests حسب الـ risque، مقاس بالـ APFD.</td></tr>
+      <tr><td class="n">10</td><td>Scripts de performance</td><td>الـ IA تكتب scripts JMeter/k6/Locust وتقترح profils (smoke, load, stress, spike, soak).</td></tr>
+      <tr class="me"><td class="n">11</td><td>Analyse perf + régressions</td><td>السوجي متاعنا. التفصيل في §4.</td></tr>
+      <tr><td class="n">12</td><td>Pipeline QA كامل</td><td>exigences ← cas de test ← export ← tests auto ← CI ← rapport. التركيز على الـ orchestration.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">ملاحظة: السوجي 10 هو اللي يولّد الـ scripts ويطلق الـ tests، والسوجي 11 يبدا من بعدو: ياخذ النتائج ويحلّلهم.</p>
+</section>
+
+<section>
+  <h2><span class="tag">§4</span> السوجي 11 بالتفصيل</h2>
+  <div class="callout">
+    <p><b>النص الأصلي، بالدارجة:</b> سيستام IA يقرا نتائج تنفيذ test de charge (الـ temps de réponse، الـ percentiles، الـ débit، نسبة الـ erreurs)، يلقى الـ <span class="fr">goulots d'étranglement</span> (وين البطء)، يكتب rapport مختصر، ويكتشف الـ régressions بين <b>جوج versions</b> متاع نفس الـ app. وأنتوما (الطلبة) تثبّتو في استنتاجات الـ IA.</p>
+    <p class="muted">Pistes d'outils: fichiers JTL ولا rapports HTML، Python/pandas، Grafana، intégration CI.</p>
+  </div>
+
+  <h3>شنوة يعني "régression de performance"؟</h3>
+  <p>تبدّل الكود من v1 لـ v2، والـ app ولّات أبطأ ولا تطيّح أكثر. مثلاً endpoint كان يجاوب في 40ms ولّا يجاوب في 300ms، ولا الـ débit هبط بالنص. الـ régression ما تبانش في tests fonctionnels عاديين لأنّو النتيجة صحيحة، أما وقتها خايب.</p>
+
+  <figure>
+    <div class="chart">
+    <svg viewBox="0 0 560 230" role="img" aria-label="Exemple: p95 par endpoint, v1 contre v2">
+      <!-- scale: 0..400 ms → y 190..30 (0.4 px/ms) -->
+      <g stroke="var(--line)" stroke-width="1">
+        <line x1="60" y1="190" x2="540" y2="190"/><line x1="60" y1="150" x2="540" y2="150"/>
+        <line x1="60" y1="110" x2="540" y2="110"/><line x1="60" y1="70" x2="540" y2="70"/><line x1="60" y1="30" x2="540" y2="30"/>
+      </g>
+      <g text-anchor="end"><text x="52" y="194">0</text><text x="52" y="154">100</text><text x="52" y="114">200</text><text x="52" y="74">300</text><text x="52" y="34">400 ms</text></g>
+      <!-- /products v1 45 v2 48 -->
+      <rect x="90" y="172" width="34" height="18" fill="var(--accent)"/><rect x="128" y="170.8" width="34" height="19.2" fill="var(--muted)"/>
+      <!-- /orders v1 80 v2 320 -->
+      <rect x="230" y="158" width="34" height="32" fill="var(--accent)"/><rect x="268" y="62" width="34" height="128" fill="var(--warn)"/>
+      <text x="285" y="55" text-anchor="middle" style="fill:var(--warn);font-weight:600">×4</text>
+      <!-- /search v1 120 v2 130 -->
+      <rect x="370" y="142" width="34" height="48" fill="var(--accent)"/><rect x="408" y="138" width="34" height="52" fill="var(--muted)"/>
+      <g text-anchor="middle"><text x="126" y="208">/products</text><text x="266" y="208">/orders</text><text x="406" y="208">/search</text></g>
+      <g><rect x="470" y="40" width="10" height="10" fill="var(--accent)"/><text x="486" y="49">v1</text>
+         <rect x="470" y="58" width="10" height="10" fill="var(--muted)"/><text x="486" y="67">v2</text>
+         <rect x="470" y="76" width="10" height="10" fill="var(--warn)"/><text x="486" y="85">v2 lent</text></g>
+    </svg>
+    </div>
+    <figcaption>مثال توضيحي (موش أرقام حقيقية): الـ p95 متاع كل endpoint في v1 و v2. الفرق الصغير في /products و /search هو bruit عادي؛ /orders هو الـ régression الحقيقية. الصعيب هو تفرّق بين الاثنين، وهذا اللي لازم الـ IA (والـ stats) يعملوه.</figcaption>
+  </figure>
+
+  <h3>الاختيارات متاعنا</h3>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>العنصر</th><th>الاختيار</th><th>علاش</th></tr></thead>
+    <tbody>
+      <tr><td>Système sous test</td><td>API صغيرة FastAPI، فيها <b>v1</b> و <b>v2</b></td><td>نحطّو في v2 régressions نعرفوهم مسبقاً (endpoint بطيء، requête N+1، erreurs 5xx أكثر). هكا عندنا <span class="fr">vérité terrain</span> نقيسو بيها الـ IA.</td></tr>
+      <tr><td>Outil de charge</td><td>Locust</td><td>Python، يتنصّب بـ pip، يخرّج CSV (stats + historique). يتنفّذ headless في CI.</td></tr>
+      <tr><td>Analyse</td><td>Python + pandas</td><td>يحسب p50/p90/p95/p99، débit، taux d'erreurs، ويعمل tests statistiques (Mann-Whitney) قبل ما يعطي للـ IA.</td></tr>
+      <tr><td>LLM</td><td>Ollama local، <code>llama3.1:8b</code></td><td>بلاش، موجود عندك، ما يخرجش data للبرّا. نذكرو حدودو في الرابور (موديل صغير).</td></tr>
+      <tr><td>Sortie IA</td><td>JSON ب schéma ثابت + rapport Markdown/HTML</td><td>الـ JSON يخلّينا نقارنو أوتوماتيكياً مع الـ vérité terrain.</td></tr>
+      <tr><td>CI (bonus)</td><td>GitHub Actions</td><td>كل push: يطلق الـ test de charge، يحلّل، ويطيّح الـ build كان فما régression.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>الـ pipeline من الأول للآخر</h3>
+<pre class="mermaid">
+flowchart LR
+  A[API v1 / v2<br/>FastAPI] --> B[Locust<br/>test de charge]
+  B --> C[CSV résultats]
+  C --> D[pandas<br/>p50 p95 p99<br/>débit, erreurs<br/>tests stat]
+  D --> E[LLM Ollama<br/>prompt structuré]
+  E --> F[JSON verdict<br/>+ rapport]
+  F --> G[Évaluation<br/>vs vérité terrain]
+  F --> H[CI: pass / fail]
+</pre>
+
+  <h3>كيفاش نقيسو جودة الـ IA (المرحلة 3)</h3>
+  <ul>
+    <li><b>Précision / Rappel / F1</b> على اكتشاف الـ régressions: قدّاش régression حقيقية لقاها، وقدّاش وحدة خترعها (<span class="fr">faux positif</span>).</li>
+    <li><b>Exactitude des chiffres</b>: الـ IA ساعات تخترع أرقام. نقارنو كل رقم في الرابور متاعها مع الأرقام اللي حسبها pandas.</li>
+    <li><b>Baseline بلاش IA</b>: قاعدة بسيطة (مثلاً p95 زاد +20% و p-value &lt; 0.05). نقارنو: الـ IA زادت حاجة ولا لا؟</li>
+    <li><b>Stabilité</b>: نعاودو نفس التحليل برشا مرات، نشوفو كان الـ IA تعطي نفس الحكم.</li>
+    <li><b>Validation humaine</b>: أنتوما تقراو الـ goulots اللي قالتهم وتحكمو: صحيح، جزئي، غالط. ووقتاش ربحنا وقت مقارنة بتحليل يدوي.</li>
+  </ul>
+
+  <h3>السيناريوهات اللي نحضّروهم</h3>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Scénario</th><th>شنوة يصير في v2</th><th>الحكم المنتظر</th></tr></thead>
+    <tbody>
+      <tr><td><code>baseline</code></td><td>v2 = v1، بلاش تبديل</td><td><span class="pill ok">aucune régression</span> (نتستو الـ faux positifs)</td></tr>
+      <tr><td><code>slow-endpoint</code></td><td>endpoint واحد ولّا بطيء</td><td><span class="pill warn">régression latence</span></td></tr>
+      <tr><td><code>n-plus-one</code></td><td>requête N+1، يبطا كي تكبر الـ charge</td><td><span class="pill warn">régression sous charge</span></td></tr>
+      <tr><td><code>errors</code></td><td>5% من الـ requests ترجع 500</td><td><span class="pill warn">régression erreurs</span></td></tr>
+      <tr><td><code>improvement</code></td><td>endpoint ولّا أسرع</td><td><span class="pill ok">amélioration</span>، موش régression</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="tag">§5</span> الـ livrables المفروضين</h2>
+  <ul>
+    <li>الخدمة <b>بالـ binôme</b>.</li>
+    <li><b>Système sous test</b> (app، API ولا code). ينجم يكون مشروع قديم متاعك (stage، projet de classe). الأستاذ لازم يوافق عليه.</li>
+    <li><b>على الأقل métrique quantitative وحدة</b> (عندنا: précision/rappel/F1 + exactitude des chiffres).</li>
+    <li><b>Journal de prompts</b>: كل prompt استعملتو، النسخ متاعو، وشنوة تبدّل وعلاش.</li>
+    <li><b>Dépôt Git</b> فيه README يخلّي أي واحد يعاود الـ démo.</li>
+    <li>Bonus حسب قدّاش الخدمة معقّدة.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="tag">§6</span> كيفاش باش يتنقطو</h2>
+  <div class="grade">
+    <div class="row"><div>Qualité technique du pipeline (génération, exécution, export)<div class="bar"><i style="width:100%"></i></div></div><div class="pct">30 %</div></div>
+    <div class="row"><div>Évaluation rigoureuse des résultats de l'IA<div class="bar"><i style="width:83.3%"></i></div></div><div class="pct">25 %</div></div>
+    <div class="row"><div>Prompt engineering et structuration des sorties<div class="bar"><i style="width:50%"></i></div></div><div class="pct">15 %</div></div>
+    <div class="row"><div>Démonstration et reproductibilité (Git, README)<div class="bar"><i style="width:50%"></i></div></div><div class="pct">15 %</div></div>
+    <div class="row"><div>Présentation et esprit critique (erreurs IA, coûts, éthique)<div class="bar"><i style="width:50%"></i></div></div><div class="pct">15 %</div></div>
+  </div>
+  <p class="muted">الخلاصة: 55% من النقطة على الـ pipeline والتقييم. الـ vérité terrain والمقارنة مع baseline بلاش IA هوما اللي يجيبو النقطة.</p>
+</section>
+
+<section>
+  <h2><span class="tag">§7</span> Glossaire</h2>
+  <dl class="gloss">
+    <div><dt>Temps de réponse</dt><dd>الوقت من وقت تبعث الـ requête حتى توصلك الجواب، بالـ ms.</dd></div>
+    <div><dt>Percentile p95</dt><dd>95% من الـ requêtes جاوبو في وقت أقل من هالرقم. أحسن من الـ moyenne خاطر يورّي الحالات البطيئة.</dd></div>
+    <div><dt>Débit (throughput / RPS)</dt><dd>قدّاش requête في الثانية الـ app تنجم تعالج.</dd></div>
+    <div><dt>Taux d'erreurs</dt><dd>نسبة الـ requêtes اللي فشلت (5xx، timeout…).</dd></div>
+    <div><dt>Goulot d'étranglement</dt><dd>البلاصة اللي تبطّي السيستام الكل: endpoint، requête DB، CPU…</dd></div>
+    <div><dt>Régression</dt><dd>الـ version الجديدة أخيب من القديمة في الـ perf، ومعنوية statistiquement، موش مجرّد bruit.</dd></div>
+    <div><dt>JTL</dt><dd>فورما الـ résultats متاع JMeter (CSV ولا XML). إحنا نستعملو CSV متاع Locust في بلاصتو.</dd></div>
+    <div><dt>Vérité terrain</dt><dd>الجواب الصحيح اللي نعرفوه مسبقاً، خاطر إحنا اللي حطّينا الـ régressions.</dd></div>
+  </dl>
+</section>
+
+</div>

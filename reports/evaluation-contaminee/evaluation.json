@@ -1,0 +1,291 @@
+{
+  "model": "llama3.1:8b",
+  "scenarios": [
+    "baseline",
+    "slow-endpoint",
+    "n-plus-one",
+    "errors",
+    "improvement",
+    "mixed"
+  ],
+  "detectors": {
+    "rules": {
+      "decisions": 30,
+      "accuracy": 0.5,
+      "regression": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.429,
+        "recall": 0.6,
+        "f1": 0.5
+      },
+      "improvement": {
+        "tp": 1,
+        "fp": 8,
+        "fn": 1,
+        "precision": 0.111,
+        "recall": 0.5,
+        "f1": 0.182
+      },
+      "false_alarms_on_stable": 12,
+      "scenarios_fully_correct": "1/6",
+      "confusion": {
+        "regression": {
+          "regression": 3,
+          "improvement": 0,
+          "stable": 2
+        },
+        "improvement": {
+          "regression": 0,
+          "improvement": 1,
+          "stable": 1
+        },
+        "stable": {
+          "regression": 4,
+          "improvement": 8,
+          "stable": 11
+        }
+      }
+    },
+    "llm_naive": {
+      "decisions": 30,
+      "accuracy": 0.7,
+      "regression": {
+        "tp": 5,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.385,
+        "recall": 1.0,
+        "f1": 0.556
+      },
+      "improvement": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "false_alarms_on_stable": 7,
+      "scenarios_fully_correct": "0/6",
+      "confusion": {
+        "regression": {
+          "regression": 5,
+          "improvement": 0,
+          "stable": 0
+        },
+        "improvement": {
+          "regression": 1,
+          "improvement": 0,
+          "stable": 1
+        },
+        "stable": {
+          "regression": 7,
+          "improvement": 0,
+          "stable": 16
+        }
+      }
+    },
+    "llm_guided": {
+      "decisions": 30,
+      "accuracy": 0.6,
+      "regression": {
+        "tp": 5,
+        "fp": 9,
+        "fn": 0,
+        "precision": 0.357,
+        "recall": 1.0,
+        "f1": 0.526
+      },
+      "improvement": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "false_alarms_on_stable": 11,
+      "scenarios_fully_correct": "0/6",
+      "confusion": {
+        "regression": {
+          "regression": 5,
+          "improvement": 0,
+          "stable": 0
+        },
+        "improvement": {
+          "regression": 0,
+          "improvement": 1,
+          "stable": 1
+        },
+        "stable": {
+          "regression": 9,
+          "improvement": 2,
+          "stable": 12
+        }
+      }
+    }
+  },
+  "llm_quality": {
+    "naive": {
+      "valid_json_rate": 1.0,
+      "numbers_correct": "46/120",
+      "numbers_accuracy": 0.383,
+      "hallucinated_endpoints": 0,
+      "missing_endpoints": 0,
+      "mean_duration_s": 194.2,
+      "mean_tokens": 2008
+    },
+    "guided": {
+      "valid_json_rate": 1.0,
+      "numbers_correct": "44/120",
+      "numbers_accuracy": 0.367,
+      "hallucinated_endpoints": 0,
+      "missing_endpoints": 0,
+      "mean_duration_s": 227.3,
+      "mean_tokens": 2868
+    }
+  },
+  "stability": {},
+  "per_scenario": {
+    "baseline": {
+      "rules": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "stable",
+        "GET /orders": "stable",
+        "POST /checkout": "stable"
+      },
+      "llm_naive": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "stable",
+        "GET /orders": "stable",
+        "POST /checkout": "regression"
+      },
+      "llm_guided": {
+        "GET /products": "regression",
+        "GET /products/{id}": "improvement",
+        "GET /search": "stable",
+        "GET /orders": "stable",
+        "POST /checkout": "regression"
+      }
+    },
+    "slow-endpoint": {
+      "rules": {
+        "GET /products": "improvement",
+        "GET /products/{id}": "regression",
+        "GET /search": "improvement",
+        "GET /orders": "stable",
+        "POST /checkout": "stable"
+      },
+      "llm_naive": {
+        "GET /products": "stable",
+        "GET /products/{id}": "regression",
+        "GET /search": "regression",
+        "GET /orders": "stable",
+        "POST /checkout": "stable"
+      },
+      "llm_guided": {
+        "GET /products": "regression",
+        "GET /products/{id}": "regression",
+        "GET /search": "regression",
+        "GET /orders": "stable",
+        "POST /checkout": "stable"
+      }
+    },
+    "n-plus-one": {
+      "rules": {
+        "GET /products": "improvement",
+        "GET /products/{id}": "improvement",
+        "GET /search": "improvement",
+        "GET /orders": "stable",
+        "POST /checkout": "improvement"
+      },
+      "llm_naive": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "regression",
+        "GET /orders": "regression",
+        "POST /checkout": "stable"
+      },
+      "llm_guided": {
+        "GET /products": "stable",
+        "GET /products/{id}": "improvement",
+        "GET /search": "regression",
+        "GET /orders": "regression",
+        "POST /checkout": "stable"
+      }
+    },
+    "errors": {
+      "rules": {
+        "GET /products": "regression",
+        "GET /products/{id}": "regression",
+        "GET /search": "regression",
+        "GET /orders": "regression",
+        "POST /checkout": "regression"
+      },
+      "llm_naive": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "regression",
+        "GET /orders": "regression",
+        "POST /checkout": "regression"
+      },
+      "llm_guided": {
+        "GET /products": "regression",
+        "GET /products/{id}": "regression",
+        "GET /search": "stable",
+        "GET /orders": "stable",
+        "POST /checkout": "regression"
+      }
+    },
+    "improvement": {
+      "rules": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "stable",
+        "GET /orders": "stable",
+        "POST /checkout": "stable"
+      },
+      "llm_naive": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "regression",
+        "GET /orders": "regression",
+        "POST /checkout": "regression"
+      },
+      "llm_guided": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "improvement",
+        "GET /orders": "regression",
+        "POST /checkout": "regression"
+      }
+    },
+    "mixed": {
+      "rules": {
+        "GET /products": "improvement",
+        "GET /products/{id}": "improvement",
+        "GET /search": "improvement",
+        "GET /orders": "stable",
+        "POST /checkout": "regression"
+      },
+      "llm_naive": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "stable",
+        "GET /orders": "regression",
+        "POST /checkout": "regression"
+      },
+      "llm_guided": {
+        "GET /products": "stable",
+        "GET /products/{id}": "stable",
+        "GET /search": "stable",
+        "GET /orders": "regression",
+        "POST /checkout": "regression"
+      }
+    }
+  }
+}

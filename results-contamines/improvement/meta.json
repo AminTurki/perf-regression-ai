@@ -1,0 +1,7 @@
+{
+  "scenario": "improvement",
+  "description": "GET /search utilise un index en mémoire au lieu d'un LIKE sur toute la table (plus rapide).",
+  "users": 20,
+  "duration": "30s",
+  "executed_at": "2026-11-25T17:08:03+00:00"
+}

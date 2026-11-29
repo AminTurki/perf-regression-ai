@@ -1,0 +1,7 @@
+{
+  "scenario": "n-plus-one",
+  "description": "GET /orders charge les lignes de commande avec une requête par commande (N+1).",
+  "users": 20,
+  "duration": "30s",
+  "executed_at": "2026-11-25T17:05:36+00:00"
+}

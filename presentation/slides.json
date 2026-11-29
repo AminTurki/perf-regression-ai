@@ -1,0 +1,4680 @@
+{
+ "deck": {
+  "body_font": "Segoe UI"
+ },
+ "slides": [
+  {
+   "bg": "14213D",
+   "transition": "FadeSmoothly",
+   "transition_dur": 1.5,
+   "elements": [
+    {
+     "type": "polyline",
+     "points": [
+      [
+       0,
+       452
+      ],
+      [
+       90,
+       444
+      ],
+      [
+       170,
+       456
+      ],
+      [
+       260,
+       440
+      ],
+      [
+       350,
+       450
+      ],
+      [
+       430,
+       442
+      ],
+      [
+       520,
+       452
+      ],
+      [
+       600,
+       444
+      ],
+      [
+       650,
+       448
+      ],
+      [
+       690,
+       356
+      ],
+      [
+       730,
+       450
+      ],
+      [
+       800,
+       440
+      ],
+      [
+       880,
+       452
+      ],
+      [
+       960,
+       444
+      ]
+     ],
+     "color": "FCA311",
+     "weight": 3,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 1.6,
+      "delay": 0,
+      "dir": "Left"
+     }
+    },
+    {
+     "type": "text",
+     "x": 700,
+     "y": 352,
+     "w": 200,
+     "h": 20,
+     "size": 13,
+     "italic": true,
+     "color": "FCA311",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     },
+     "text": "régression… ou bruit ?"
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 96,
+     "w": 840,
+     "h": 20,
+     "size": 13,
+     "bold": true,
+     "color": "FCA311",
+     "text": "PROJET TEST LOGICIEL ASSISTÉ PAR IA · SUJET 11"
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 124,
+     "w": 800,
+     "h": 120,
+     "size": 42,
+     "font": "Segoe UI Semibold",
+     "color": "FFFFFF",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.8,
+      "delay": 0
+     },
+     "text": "Détecter les régressions de performance avec l'IA"
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 252,
+     "w": 780,
+     "h": 30,
+     "size": 18,
+     "color": "B8C2D9",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0
+     },
+     "text": "Locust  ·  pandas / scipy  ·  LLM local (Ollama, llama3.1:8b)  ·  GitHub Actions"
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 486,
+     "w": 840,
+     "h": 22,
+     "size": 14,
+     "color": "B8C2D9",
+     "text": "3ᵉ année Génie Informatique  ·  Présenté par : Prénom NOM & Prénom NOM"
+    }
+   ],
+   "notes": "[Personne A — 30 s]\nBonjour à tous. Nous allons vous présenter notre projet de test logiciel assisté par l'IA, le sujet 11 : l'analyse des résultats de performance et la détection de régressions.\nL'idée est simple : quand on sort une nouvelle version d'une application, est-ce qu'elle est plus lente que l'ancienne ? Et surtout, est-ce qu'une intelligence artificielle peut répondre à cette question de façon fiable ?\nJe vais présenter le problème et notre architecture, puis [Personne B] présentera les mesures, l'analyse et les résultats."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "PushLeft",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "LE PROBLÈME"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Plus lente… ou juste du bruit ?"
+    },
+    {
+     "type": "box",
+     "x": 70,
+     "y": 395.0843759092232,
+     "w": 34,
+     "h": 44.91562409077684,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 108,
+     "y": 393.19319173697994,
+     "w": 34,
+     "h": 46.80680826302007,
+     "fill": "14213D",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 64,
+     "y": 377.0843759092232,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "19,0"
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 375.19319173697994,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "14213D",
+     "bold": true,
+     "align": "center",
+     "text": "19,8"
+    },
+    {
+     "type": "text",
+     "x": 56,
+     "y": 446,
+     "w": 100,
+     "h": 18,
+     "size": 11,
+     "color": "1D2433",
+     "align": "center",
+     "font": "Consolas",
+     "text": "/products"
+    },
+    {
+     "type": "box",
+     "x": 166,
+     "y": 396.0299679953448,
+     "w": 34,
+     "h": 43.97003200465522,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 204,
+     "y": 395.0843759092232,
+     "w": 34,
+     "h": 44.91562409077684,
+     "fill": "14213D",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 160,
+     "y": 378.0299679953448,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "18,6"
+    },
+    {
+     "type": "text",
+     "x": 198,
+     "y": 377.0843759092232,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "14213D",
+     "bold": true,
+     "align": "center",
+     "text": "19,0"
+    },
+    {
+     "type": "text",
+     "x": 152,
+     "y": 446,
+     "w": 100,
+     "h": 18,
+     "size": 11,
+     "color": "1D2433",
+     "align": "center",
+     "font": "Consolas",
+     "text": "/products/{id}"
+    },
+    {
+     "type": "box",
+     "x": 262,
+     "y": 375.69973814373,
+     "w": 34,
+     "h": 64.30026185627,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 300,
+     "y": 398.1575501891184,
+     "w": 34,
+     "h": 41.84244981088158,
+     "fill": "14213D",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 256,
+     "y": 357.69973814373,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "27,2"
+    },
+    {
+     "type": "text",
+     "x": 294,
+     "y": 380.1575501891184,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "14213D",
+     "bold": true,
+     "align": "center",
+     "text": "17,7"
+    },
+    {
+     "type": "text",
+     "x": 248,
+     "y": 446,
+     "w": 100,
+     "h": 18,
+     "size": 11,
+     "color": "1D2433",
+     "align": "center",
+     "font": "Consolas",
+     "text": "/search"
+    },
+    {
+     "type": "box",
+     "x": 358,
+     "y": 395.0843759092232,
+     "w": 34,
+     "h": 44.91562409077684,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 396,
+     "y": 207.85714285714286,
+     "w": 34,
+     "h": 232.14285714285714,
+     "fill": "D62839",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 352,
+     "y": 377.0843759092232,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "19,0"
+    },
+    {
+     "type": "text",
+     "x": 390,
+     "y": 189.85714285714286,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "D62839",
+     "bold": true,
+     "align": "center",
+     "text": "98,2"
+    },
+    {
+     "type": "text",
+     "x": 344,
+     "y": 446,
+     "w": 100,
+     "h": 18,
+     "size": 11,
+     "color": "1D2433",
+     "align": "center",
+     "font": "Consolas",
+     "text": "/orders"
+    },
+    {
+     "type": "box",
+     "x": 454,
+     "y": 352.76913005528075,
+     "w": 34,
+     "h": 87.23086994471923,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 492,
+     "y": 359.1518766366017,
+     "w": 34,
+     "h": 80.84812336339832,
+     "fill": "14213D",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.35,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 448,
+     "y": 334.76913005528075,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "36,9"
+    },
+    {
+     "type": "text",
+     "x": 486,
+     "y": 341.1518766366017,
+     "w": 46,
+     "h": 16,
+     "size": 10,
+     "color": "14213D",
+     "bold": true,
+     "align": "center",
+     "text": "34,2"
+    },
+    {
+     "type": "text",
+     "x": 440,
+     "y": 446,
+     "w": 100,
+     "h": 18,
+     "size": 11,
+     "color": "1D2433",
+     "align": "center",
+     "font": "Consolas",
+     "text": "/checkout"
+    },
+    {
+     "type": "line",
+     "x1": 56,
+     "y1": 440,
+     "x2": 548,
+     "y2": 440,
+     "color": "B8C0CF",
+     "weight": 1
+    },
+    {
+     "type": "text",
+     "x": 56,
+     "y": 112,
+     "w": 492,
+     "h": 20,
+     "size": 12,
+     "color": "5C677D",
+     "text": "p95 (ms) par endpoint — scénario « mixed », 20 utilisateurs, 30 s"
+    },
+    {
+     "type": "box",
+     "x": 60,
+     "y": 140,
+     "w": 12,
+     "h": 12,
+     "fill": "8DA2C7",
+     "shape": "rect"
+    },
+    {
+     "type": "text",
+     "x": 78,
+     "y": 137,
+     "w": 60,
+     "h": 18,
+     "size": 11,
+     "color": "5C677D",
+     "text": "v1"
+    },
+    {
+     "type": "box",
+     "x": 120,
+     "y": 140,
+     "w": 12,
+     "h": 12,
+     "fill": "14213D",
+     "shape": "rect"
+    },
+    {
+     "type": "text",
+     "x": 138,
+     "y": 137,
+     "w": 60,
+     "h": 18,
+     "size": 11,
+     "color": "5C677D",
+     "text": "v2"
+    },
+    {
+     "type": "box",
+     "x": 588,
+     "y": 118,
+     "w": 324,
+     "h": 128,
+     "fill": "FCE3E5",
+     "radius": 0.1,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Right"
+     },
+     "paras": [
+      {
+       "text": "🐢  /orders : p95 × 5,2",
+       "size": 18,
+       "bold": true,
+       "color": "D62839"
+      },
+      {
+       "text": "Vraie régression : la v2 fait une requête SQL par commande (N+1).",
+       "size": 13,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 14,
+     "valign": "middle"
+    },
+    {
+     "type": "box",
+     "x": 588,
+     "y": 262,
+     "w": 324,
+     "h": 128,
+     "fill": "FFF1D6",
+     "radius": 0.1,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Right"
+     },
+     "paras": [
+      {
+       "text": "🎲  Code identique : p95 +53 %",
+       "size": 18,
+       "bold": true,
+       "color": "A86400"
+      },
+      {
+       "text": "POST /checkout dans le scénario « baseline » : simple bruit de mesure.",
+       "size": 13,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 14,
+     "valign": "middle"
+    },
+    {
+     "type": "text",
+     "x": 588,
+     "y": 408,
+     "w": 324,
+     "h": 70,
+     "size": 16,
+     "bold": true,
+     "color": "14213D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0
+     },
+     "text": "Notre question : une IA sait-elle faire la différence… et le prouver ?"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "2 / 14"
+    }
+   ],
+   "notes": "[Personne A — 1 min]\nVoici le cœur du problème. Ce graphique montre le 95ᵉ percentile des temps de réponse, endpoint par endpoint, pour deux versions de notre application.\nSur /orders, la v2 est 5,2 fois plus lente : c'est une vraie régression, que nous avons introduite exprès.\nMais attention : dans un autre scénario, où le code est strictement identique entre v1 et v2, /checkout montre quand même un p95 en hausse de 53 %. Ce n'est pas une régression, c'est du bruit de mesure.\nToute la difficulté est là : distinguer une vraie dégradation d'une variation normale. Notre question était donc : une IA sait-elle faire cette différence, et surtout, peut-on le prouver avec des chiffres ?"
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "GalleryLeft",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "NOTRE DÉMARCHE"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Mesurer, analyser, évaluer"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 120,
+     "w": 260,
+     "h": 250,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 68,
+     "y": 140,
+     "w": 64,
+     "h": 64,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "📊",
+     "font": "Segoe UI Emoji",
+     "size": 28,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "GrowAndTurn",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 68,
+     "y": 220,
+     "w": 220,
+     "h": 30,
+     "size": 20,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "1. Mesurer"
+    },
+    {
+     "type": "text",
+     "x": 68,
+     "y": 256,
+     "w": 220,
+     "h": 100,
+     "size": 14,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Test de charge Locust sur la v1 puis la v2. Chaque requête est enregistrée (format JTL)."
+    },
+    {
+     "type": "box",
+     "x": 316,
+     "y": 230,
+     "w": 28,
+     "h": 30,
+     "fill": "FCA311",
+     "shape": "chevron",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.3,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 350,
+     "y": 120,
+     "w": 260,
+     "h": 250,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Left"
+     }
+    },
+    {
+     "type": "box",
+     "x": 370,
+     "y": 140,
+     "w": 64,
+     "h": 64,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "🤖",
+     "font": "Segoe UI Emoji",
+     "size": 28,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "GrowAndTurn",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 370,
+     "y": 220,
+     "w": 220,
+     "h": 30,
+     "size": 20,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "2. Analyser"
+    },
+    {
+     "type": "text",
+     "x": 370,
+     "y": 256,
+     "w": 220,
+     "h": 100,
+     "size": 14,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "pandas et scipy calculent les chiffres. Le LLM les interprète et rédige le rapport."
+    },
+    {
+     "type": "box",
+     "x": 618,
+     "y": 230,
+     "w": 28,
+     "h": 30,
+     "fill": "FCA311",
+     "shape": "chevron",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.3,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 652,
+     "y": 120,
+     "w": 260,
+     "h": 250,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Left"
+     }
+    },
+    {
+     "type": "box",
+     "x": 672,
+     "y": 140,
+     "w": 64,
+     "h": 64,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "✅",
+     "font": "Segoe UI Emoji",
+     "size": 28,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "GrowAndTurn",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 672,
+     "y": 220,
+     "w": 220,
+     "h": 30,
+     "size": 20,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "3. Évaluer"
+    },
+    {
+     "type": "text",
+     "x": 672,
+     "y": 256,
+     "w": 220,
+     "h": 100,
+     "size": 14,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Les verdicts sont comparés à la vérité terrain : précision, rappel, nombres justes."
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 400,
+     "w": 864,
+     "h": 80,
+     "fill": "14213D",
+     "radius": 0.12,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "Principe clé : le LLM ne calcule rien.",
+       "size": 20,
+       "bold": true,
+       "color": "FCA311"
+      },
+      {
+       "text": "Tous les chiffres viennent de pandas ; chaque nombre cité par l'IA est vérifié automatiquement.",
+       "size": 14,
+       "color": "FFFFFF"
+      }
+     ],
+     "margin": 20
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "3 / 14"
+    }
+   ],
+   "notes": "[Personne A — 45 s]\nNotre démarche suit le cycle demandé par le sujet, en trois temps.\nUn : mesurer. On lance un test de charge avec Locust sur la version 1, puis sur la version 2, et on enregistre chaque requête.\nDeux : analyser. pandas et scipy calculent les percentiles et les tests statistiques, puis le modèle de langage interprète ces chiffres et rédige le rapport.\nTrois : évaluer. Comme nous connaissons la bonne réponse, nous pouvons noter l'IA de façon objective.\nUn principe a guidé tout le projet : le LLM ne calcule rien. Les modèles de langage sont mauvais en arithmétique, donc tous les chiffres viennent de pandas, et chaque nombre que l'IA recopie est vérifié."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "CubeLeft",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "ARCHITECTURE"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Un pipeline, deux détecteurs, une vérification"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 112,
+     "w": 180,
+     "h": 70,
+     "fill": "FFFFFF",
+     "radius": 0.14,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "🖥️  API v1 / v2",
+       "size": 15,
+       "bold": true,
+       "color": "1D2433"
+      },
+      {
+       "text": "FastAPI + SQLite",
+       "size": 12,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "line",
+     "x1": 232,
+     "y1": 147,
+     "x2": 272,
+     "y2": 147,
+     "color": "FCA311",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "box",
+     "x": 276,
+     "y": 112,
+     "w": 180,
+     "h": 70,
+     "fill": "FFFFFF",
+     "radius": 0.14,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "🐝  Locust",
+       "size": 15,
+       "bold": true,
+       "color": "1D2433"
+      },
+      {
+       "text": "20 utilisateurs",
+       "size": 12,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "line",
+     "x1": 460,
+     "y1": 147,
+     "x2": 500,
+     "y2": 147,
+     "color": "FCA311",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "box",
+     "x": 504,
+     "y": 112,
+     "w": 180,
+     "h": 70,
+     "fill": "FFFFFF",
+     "radius": 0.14,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "📄  Résultats JTL",
+       "size": 15,
+       "bold": true,
+       "color": "1D2433"
+      },
+      {
+       "text": "1 ligne par requête",
+       "size": 12,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "line",
+     "x1": 688,
+     "y1": 147,
+     "x2": 728,
+     "y2": 147,
+     "color": "FCA311",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "box",
+     "x": 732,
+     "y": 112,
+     "w": 180,
+     "h": 70,
+     "fill": "FFFFFF",
+     "radius": 0.14,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.35,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "🧮  pandas + scipy",
+       "size": 15,
+       "bold": true,
+       "color": "1D2433"
+      },
+      {
+       "text": "p95, tests statistiques",
+       "size": 12,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "line",
+     "x1": 822,
+     "y1": 186,
+     "x2": 770,
+     "y2": 236,
+     "color": "FCA311",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "line",
+     "x1": 790,
+     "y1": 186,
+     "x2": 470,
+     "y2": 236,
+     "color": "FCA311",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "box",
+     "x": 340,
+     "y": 240,
+     "w": 260,
+     "h": 70,
+     "fill": "DDF1EE",
+     "radius": 0.14,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Bottom"
+     },
+     "paras": [
+      {
+       "text": "📏  Règles sans IA",
+       "size": 15,
+       "bold": true,
+       "color": "1E8C7E"
+      },
+      {
+       "text": "détecteur de référence",
+       "size": 12,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "box",
+     "x": 620,
+     "y": 240,
+     "w": 292,
+     "h": 70,
+     "fill": "FFF1D6",
+     "radius": 0.14,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "with",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Bottom"
+     },
+     "paras": [
+      {
+       "text": "🤖  LLM local (Ollama)",
+       "size": 15,
+       "bold": true,
+       "color": "A86400"
+      },
+      {
+       "text": "llama3.1:8b · sortie JSON imposée",
+       "size": 12,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "line",
+     "x1": 766,
+     "y1": 312,
+     "x2": 766,
+     "y2": 338,
+     "color": "FCA311",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "box",
+     "x": 620,
+     "y": 340,
+     "w": 292,
+     "h": 62,
+     "fill": "FFFFFF",
+     "radius": 0.14,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "🔎  Vérification automatique",
+       "size": 15,
+       "bold": true,
+       "color": "1D2433"
+      },
+      {
+       "text": "nombres faux, endpoints inventés",
+       "size": 12,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "line",
+     "x1": 766,
+     "y1": 404,
+     "x2": 766,
+     "y2": 428,
+     "color": "FCA311",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "box",
+     "x": 620,
+     "y": 430,
+     "w": 292,
+     "h": 62,
+     "fill": "14213D",
+     "radius": 0.14,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "📑  Rapport + validation humaine",
+       "size": 15,
+       "bold": true,
+       "color": "FFFFFF"
+      },
+      {
+       "text": "report.html · validation.csv",
+       "size": 12,
+       "color": "B8C2D9"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "line",
+     "x1": 470,
+     "y1": 312,
+     "x2": 470,
+     "y2": 338,
+     "color": "1E8C7E",
+     "weight": 2.5,
+     "arrow": true
+    },
+    {
+     "type": "box",
+     "x": 340,
+     "y": 340,
+     "w": 260,
+     "h": 62,
+     "fill": "FFFFFF",
+     "radius": 0.14,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "⚙️  CI GitHub Actions",
+       "size": 15,
+       "bold": true,
+       "color": "1D2433"
+      },
+      {
+       "text": "code 0 / 1 / 2",
+       "size": 12,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 238,
+     "w": 270,
+     "h": 24,
+     "size": 15,
+     "bold": true,
+     "color": "14213D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Choix : un seul agent, sans framework"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 270,
+     "w": 270,
+     "h": 200,
+     "size": 13,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "Une tâche = un seul appel au LLM",
+       "bullet": true,
+       "space_after": 8
+      },
+      {
+       "text": "Contrôle par du code déterministe, pas par un 2ᵉ LLM qui pourrait halluciner",
+       "bullet": true,
+       "space_after": 8
+      },
+      {
+       "text": "100 % local : aucune donnée envoyée à l'extérieur",
+       "bullet": true
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "4 / 14"
+    }
+   ],
+   "notes": "[Personne A — 1 min 15]\nVoici l'architecture. En haut, la chaîne de mesure : notre API en version 1 et 2, Locust qui la charge, les résultats au format JTL, le format de JMeter, et pandas qui calcule les métriques.\nEnsuite, deux détecteurs travaillent sur les mêmes chiffres. À gauche, un détecteur à règles, sans aucune IA, qui nous sert de référence. À droite, le LLM, llama 3.1 8B, qui tourne en local avec Ollama. Sa réponse est forcée dans un schéma JSON.\nLa réponse de l'IA passe ensuite par une vérification automatique, puis produit un rapport HTML et une feuille de validation que l'humain doit remplir.\nLe sujet nous laissait libres sur l'architecture : nous avons choisi un seul agent, sans framework. La tâche tient en un appel, et nous préférons contrôler l'IA avec du code plutôt qu'avec un deuxième LLM qui pourrait lui aussi se tromper."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "ConveyorLeft",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "SYSTÈME SOUS TEST"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Une API e-commerce avec des défauts connus"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 92,
+     "w": 864,
+     "h": 22,
+     "size": 14,
+     "color": "5C677D",
+     "text": "FastAPI + SQLite  ·  5 endpoints  ·  20 000 produits  ·  +2 ms de latence simulée par requête SQL"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 128,
+     "w": 276,
+     "h": 154,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Bottom"
+     }
+    },
+    {
+     "type": "box",
+     "x": 64,
+     "y": 144,
+     "w": 44,
+     "h": 44,
+     "fill": "F4F6FB",
+     "shape": "oval",
+     "text": "⚖️",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 118,
+     "y": 154,
+     "w": 196,
+     "h": 24,
+     "size": 16,
+     "bold": true,
+     "font": "Consolas",
+     "color": "1D2433",
+     "text": "baseline"
+    },
+    {
+     "type": "text",
+     "x": 64,
+     "y": 198,
+     "w": 246,
+     "h": 44,
+     "size": 13,
+     "color": "5C677D",
+     "text": "v2 identique à v1 : sert à compter les fausses alertes"
+    },
+    {
+     "type": "box",
+     "x": 64,
+     "y": 246,
+     "w": 105.2,
+     "h": 24,
+     "fill": "DDF1EE",
+     "radius": 0.5,
+     "text": "tout stable",
+     "size": 11,
+     "bold": true,
+     "color": "1E8C7E",
+     "margin": 4,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 342,
+     "y": 128,
+     "w": 276,
+     "h": 154,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 358,
+     "y": 144,
+     "w": 44,
+     "h": 44,
+     "fill": "F4F6FB",
+     "shape": "oval",
+     "text": "🐢",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 412,
+     "y": 154,
+     "w": 196,
+     "h": 24,
+     "size": 16,
+     "bold": true,
+     "font": "Consolas",
+     "color": "1D2433",
+     "text": "slow-endpoint"
+    },
+    {
+     "type": "text",
+     "x": 358,
+     "y": 198,
+     "w": 246,
+     "h": 44,
+     "size": 13,
+     "color": "5C677D",
+     "text": "/products/{id} recalcule la note + appel synchrone"
+    },
+    {
+     "type": "box",
+     "x": 358,
+     "y": 246,
+     "w": 112.4,
+     "h": 24,
+     "fill": "FCE3E5",
+     "radius": 0.5,
+     "text": "1 régression",
+     "size": 11,
+     "bold": true,
+     "color": "D62839",
+     "margin": 4,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 636,
+     "y": 128,
+     "w": 276,
+     "h": 154,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 652,
+     "y": 144,
+     "w": 44,
+     "h": 44,
+     "fill": "F4F6FB",
+     "shape": "oval",
+     "text": "🔁",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 706,
+     "y": 154,
+     "w": 196,
+     "h": 24,
+     "size": 16,
+     "bold": true,
+     "font": "Consolas",
+     "color": "1D2433",
+     "text": "n-plus-one"
+    },
+    {
+     "type": "text",
+     "x": 652,
+     "y": 198,
+     "w": 246,
+     "h": 44,
+     "size": 13,
+     "color": "5C677D",
+     "text": "/orders fait une requête SQL par commande"
+    },
+    {
+     "type": "box",
+     "x": 652,
+     "y": 246,
+     "w": 112.4,
+     "h": 24,
+     "fill": "FCE3E5",
+     "radius": 0.5,
+     "text": "1 régression",
+     "size": 11,
+     "bold": true,
+     "color": "D62839",
+     "margin": 4,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 298,
+     "w": 276,
+     "h": 154,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Bottom"
+     }
+    },
+    {
+     "type": "box",
+     "x": 64,
+     "y": 314,
+     "w": 44,
+     "h": 44,
+     "fill": "F4F6FB",
+     "shape": "oval",
+     "text": "💥",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 118,
+     "y": 324,
+     "w": 196,
+     "h": 24,
+     "size": 16,
+     "bold": true,
+     "font": "Consolas",
+     "color": "1D2433",
+     "text": "errors"
+    },
+    {
+     "type": "text",
+     "x": 64,
+     "y": 368,
+     "w": 246,
+     "h": 44,
+     "size": 13,
+     "color": "5C677D",
+     "text": "/checkout échoue ~8 % du temps (HTTP 500)"
+    },
+    {
+     "type": "box",
+     "x": 64,
+     "y": 416,
+     "w": 112.4,
+     "h": 24,
+     "fill": "FCE3E5",
+     "radius": 0.5,
+     "text": "1 régression",
+     "size": 11,
+     "bold": true,
+     "color": "D62839",
+     "margin": 4,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 342,
+     "y": 298,
+     "w": 276,
+     "h": 154,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 358,
+     "y": 314,
+     "w": 44,
+     "h": 44,
+     "fill": "F4F6FB",
+     "shape": "oval",
+     "text": "🚀",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 412,
+     "y": 324,
+     "w": 196,
+     "h": 24,
+     "size": 16,
+     "bold": true,
+     "font": "Consolas",
+     "color": "1D2433",
+     "text": "improvement"
+    },
+    {
+     "type": "text",
+     "x": 358,
+     "y": 368,
+     "w": 246,
+     "h": 44,
+     "size": 13,
+     "color": "5C677D",
+     "text": "/search utilise un index en mémoire"
+    },
+    {
+     "type": "box",
+     "x": 358,
+     "y": 416,
+     "w": 126.8,
+     "h": 24,
+     "fill": "DDF1EE",
+     "radius": 0.5,
+     "text": "1 amélioration",
+     "size": 11,
+     "bold": true,
+     "color": "1E8C7E",
+     "margin": 4,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 636,
+     "y": 298,
+     "w": 276,
+     "h": 154,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 652,
+     "y": 314,
+     "w": 44,
+     "h": 44,
+     "fill": "F4F6FB",
+     "shape": "oval",
+     "text": "🧩",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 706,
+     "y": 324,
+     "w": 196,
+     "h": 24,
+     "size": 16,
+     "bold": true,
+     "font": "Consolas",
+     "color": "1D2433",
+     "text": "mixed"
+    },
+    {
+     "type": "text",
+     "x": 652,
+     "y": 368,
+     "w": 246,
+     "h": 44,
+     "size": 13,
+     "color": "5C677D",
+     "text": "N+1 + erreurs + index en même temps"
+    },
+    {
+     "type": "box",
+     "x": 652,
+     "y": 416,
+     "w": 242.0,
+     "h": 24,
+     "fill": "FFF1D6",
+     "radius": 0.5,
+     "text": "2 régressions + 1 amélioration",
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "margin": 4,
+     "align": "center"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 470,
+     "w": 864,
+     "h": 30,
+     "size": 15,
+     "bold": true,
+     "color": "14213D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Vérité terrain : on sait à l'avance quelle réponse est juste, donc on peut noter l'IA objectivement."
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "5 / 14"
+    }
+   ],
+   "notes": "[Personne A — 1 min]\nPour pouvoir évaluer l'IA, il nous fallait un système dont on connaît les défauts. Nous avons donc écrit une petite API e-commerce avec FastAPI et SQLite : cinq endpoints, vingt mille produits. Chaque requête SQL ajoute deux millisecondes, pour simuler une vraie base de données distante.\nLa version 2 active des défauts selon six scénarios. Baseline : rien ne change, c'est notre contrôle pour compter les fausses alertes. Slow-endpoint : un endpoint devient lent. N-plus-one : le fameux problème des requêtes N+1. Errors : le paiement échoue dans 8 % des cas. Improvement : au contraire, une recherche devient plus rapide. Et mixed : un mélange.\nPour chaque scénario et chaque endpoint, nous connaissons la bonne réponse. C'est notre vérité terrain.\nJe laisse maintenant la parole à [Personne B] pour la partie mesure et analyse."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "RevealSmoothLeft",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "MESURE"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Locust : chaque requête est enregistrée"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 112,
+     "w": 220,
+     "h": 50,
+     "size": 36,
+     "font": "Segoe UI Semibold",
+     "color": "14213D",
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "text": "20"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 162,
+     "w": 260,
+     "h": 22,
+     "size": 13,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "utilisateurs simultanés"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 204,
+     "w": 220,
+     "h": 50,
+     "size": 36,
+     "font": "Segoe UI Semibold",
+     "color": "14213D",
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "text": "30 s"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 254,
+     "w": 260,
+     "h": 22,
+     "size": 13,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "par version"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 296,
+     "w": 220,
+     "h": 50,
+     "size": 36,
+     "font": "Segoe UI Semibold",
+     "color": "14213D",
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "text": "~1 400"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 346,
+     "w": 260,
+     "h": 22,
+     "size": 13,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "requêtes par exécution"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 392,
+     "w": 360,
+     "h": 96,
+     "fill": "FFFFFF",
+     "radius": 0.1,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "Format JTL (comme JMeter)",
+       "size": 14,
+       "bold": true,
+       "color": "1D2433"
+      },
+      {
+       "text": "timeStamp, elapsed, label, responseCode, success…",
+       "size": 11,
+       "font": "Consolas",
+       "color": "5C677D"
+      },
+      {
+       "text": "→ l'analyseur lit aussi de vrais fichiers JMeter",
+       "size": 12,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "text",
+     "x": 460,
+     "y": 104,
+     "w": 452,
+     "h": 22,
+     "size": 12,
+     "bold": true,
+     "color": "1D2433",
+     "text": "Distribution des temps de réponse de /orders — scénario n-plus-one"
+    },
+    {
+     "type": "box",
+     "x": 470,
+     "y": 130,
+     "w": 12,
+     "h": 12,
+     "fill": "8DA2C7",
+     "shape": "rect"
+    },
+    {
+     "type": "text",
+     "x": 488,
+     "y": 127,
+     "w": 160,
+     "h": 18,
+     "size": 11,
+     "color": "5C677D",
+     "text": "v1 (médiane 9,3 ms)"
+    },
+    {
+     "type": "box",
+     "x": 660,
+     "y": 130,
+     "w": 12,
+     "h": 12,
+     "fill": "D62839",
+     "shape": "rect"
+    },
+    {
+     "type": "text",
+     "x": 678,
+     "y": 127,
+     "w": 200,
+     "h": 18,
+     "size": 11,
+     "color": "5C677D",
+     "text": "v2 (médiane 86,9 ms)"
+    },
+    {
+     "type": "box",
+     "x": 472.0,
+     "y": 210.83333333333334,
+     "w": 26.714285714285715,
+     "h": 229.16666666666666,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "transparency": 0,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 464.0,
+     "y": 444,
+     "w": 40,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "0"
+    },
+    {
+     "type": "box",
+     "x": 502.7142857142857,
+     "y": 335.8333333333333,
+     "w": 26.714285714285715,
+     "h": 104.16666666666667,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "transparency": 0,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 533.4285714285714,
+     "y": 430.530303030303,
+     "w": 26.714285714285715,
+     "h": 9.46969696969697,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "transparency": 0,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 525.4285714285714,
+     "y": 444,
+     "w": 40,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "20"
+    },
+    {
+     "type": "box",
+     "x": 564.1428571428571,
+     "y": 436.2121212121212,
+     "w": 26.714285714285715,
+     "h": 3.787878787878788,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "transparency": 0,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 586.8571428571429,
+     "y": 444,
+     "w": 40,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "40"
+    },
+    {
+     "type": "text",
+     "x": 648.2857142857142,
+     "y": 444,
+     "w": 40,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "60"
+    },
+    {
+     "type": "box",
+     "x": 687.0,
+     "y": 434.3181818181818,
+     "w": 26.714285714285715,
+     "h": 5.681818181818182,
+     "fill": "D62839",
+     "shape": "rect",
+     "transparency": 10,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 717.7142857142858,
+     "y": 190.0,
+     "w": 26.714285714285715,
+     "h": 250.0,
+     "fill": "D62839",
+     "shape": "rect",
+     "transparency": 10,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 709.7142857142858,
+     "y": 444,
+     "w": 40,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "80"
+    },
+    {
+     "type": "box",
+     "x": 748.4285714285714,
+     "y": 385.07575757575756,
+     "w": 26.714285714285715,
+     "h": 54.92424242424242,
+     "fill": "D62839",
+     "shape": "rect",
+     "transparency": 10,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 779.1428571428571,
+     "y": 438,
+     "w": 26.714285714285715,
+     "h": 2,
+     "fill": "D62839",
+     "shape": "rect",
+     "transparency": 10,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 771.1428571428571,
+     "y": 444,
+     "w": 40,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "100"
+    },
+    {
+     "type": "box",
+     "x": 809.8571428571429,
+     "y": 438,
+     "w": 26.714285714285715,
+     "h": 2,
+     "fill": "D62839",
+     "shape": "rect",
+     "transparency": 10,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 832.5714285714286,
+     "y": 444,
+     "w": 40,
+     "h": 16,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "120"
+    },
+    {
+     "type": "box",
+     "x": 871.2857142857142,
+     "y": 438,
+     "w": 26.714285714285715,
+     "h": 2,
+     "fill": "8DA2C7",
+     "shape": "rect",
+     "transparency": 0,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "box",
+     "x": 871.2857142857142,
+     "y": 430.530303030303,
+     "w": 26.714285714285715,
+     "h": 9.46969696969697,
+     "fill": "D62839",
+     "shape": "rect",
+     "transparency": 10,
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "line",
+     "x1": 470,
+     "y1": 440,
+     "x2": 900,
+     "y2": 440,
+     "color": "B8C0CF",
+     "weight": 1
+    },
+    {
+     "type": "text",
+     "x": 470,
+     "y": 460,
+     "w": 430,
+     "h": 18,
+     "size": 10,
+     "color": "5C677D",
+     "align": "center",
+     "text": "temps de réponse (ms) — nombre de requêtes par tranche de 10 ms"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "6 / 14"
+    }
+   ],
+   "notes": "[Personne B — 1 min]\nMerci. Pour la mesure, nous utilisons Locust : vingt utilisateurs simultanés pendant trente secondes, ce qui donne environ mille quatre cents requêtes par exécution.\nNous avons ajouté un hook dans Locust pour enregistrer chaque requête au format JTL, le format CSV de JMeter. Avantage : notre analyseur fonctionne aussi avec de vrais fichiers JMeter.\nÀ droite, vous voyez ce que cela donne pour /orders dans le scénario N+1 : en gris la version 1, centrée autour de 9,3 millisecondes ; en rouge la version 2, autour de 86,9 millisecondes. Ici, la régression saute aux yeux. Mais ce n'est pas toujours le cas."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "PushUp",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "ANALYSE SANS IA"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Significatif ne veut pas dire important"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 104,
+     "w": 276,
+     "h": 100,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Bottom"
+     },
+     "paras": [
+      {
+       "text": "Mann-Whitney",
+       "size": 17,
+       "bold": true,
+       "color": "14213D"
+      },
+      {
+       "text": "La différence entre v1 et v2 est-elle due au hasard ?",
+       "size": 13,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 16,
+     "valign": "middle"
+    },
+    {
+     "type": "box",
+     "x": 342,
+     "y": 104,
+     "w": 276,
+     "h": 100,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "Cliff's delta",
+       "size": 17,
+       "bold": true,
+       "color": "14213D"
+      },
+      {
+       "text": "Quelle est la taille de l'effet ? Entre −1 et 1, |d| ≥ 0,33 = moyen",
+       "size": 13,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 16,
+     "valign": "middle"
+    },
+    {
+     "type": "box",
+     "x": 636,
+     "y": 104,
+     "w": 276,
+     "h": 100,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "Fisher exact",
+       "size": 17,
+       "bold": true,
+       "color": "14213D"
+      },
+      {
+       "text": "Le taux d'erreurs a-t-il vraiment augmenté ?",
+       "size": 13,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 16,
+     "valign": "middle"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 226,
+     "w": 430,
+     "h": 262,
+     "fill": "14213D",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "paras": [
+      {
+       "text": "Détecteur à règles (référence sans IA)",
+       "size": 16,
+       "bold": true,
+       "color": "FCA311",
+       "space_after": 10
+      },
+      {
+       "text": "Régression de latence si :",
+       "size": 13,
+       "color": "FFFFFF"
+      },
+      {
+       "text": "p < 0,01  ET  d ≥ 0,33  ET  p95 ≥ +15 %",
+       "size": 14,
+       "font": "Consolas",
+       "color": "FFFFFF",
+       "space_after": 8
+      },
+      {
+       "text": "Régression d'erreurs si :",
+       "size": 13,
+       "color": "FFFFFF"
+      },
+      {
+       "text": "+2 points  ET  Fisher p < 0,01",
+       "size": 14,
+       "font": "Consolas",
+       "color": "FFFFFF",
+       "space_after": 10
+      },
+      {
+       "text": "Seuils fixés avant l'expérience, jamais retouchés.",
+       "size": 12,
+       "italic": true,
+       "color": "B8C2D9"
+      }
+     ],
+     "margin": 24,
+     "valign": "middle"
+    },
+    {
+     "type": "box",
+     "x": 498,
+     "y": 226,
+     "w": 414,
+     "h": 262,
+     "fill": "FFF1D6",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Right"
+     },
+     "paras": [
+      {
+       "text": "Le piège",
+       "size": 13,
+       "bold": true,
+       "color": "A86400"
+      },
+      {
+       "text": "+53 %",
+       "size": 48,
+       "font": "Segoe UI Semibold",
+       "color": "A86400"
+      },
+      {
+       "text": "p95 de POST /checkout avec un code identique (« baseline »)",
+       "size": 13,
+       "color": "1D2433",
+       "space_after": 8
+      },
+      {
+       "text": "p = 0.0001  →  « significatif »",
+       "size": 14,
+       "font": "Consolas",
+       "color": "1D2433"
+      },
+      {
+       "text": "Cliff d = 0,19  →  effet petit  →  stable ✅",
+       "size": 14,
+       "font": "Consolas",
+       "color": "1E8C7E",
+       "bold": true
+      }
+     ],
+     "margin": 24,
+     "valign": "middle"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "7 / 14"
+    }
+   ],
+   "notes": "[Personne B — 1 min 15]\nComment décider s'il y a régression ? pandas calcule les percentiles, puis nous appliquons trois tests. Mann-Whitney nous dit si la différence peut être due au hasard. Cliff's delta mesure la taille de la différence. Et le test exact de Fisher vérifie si le taux d'erreurs a vraiment augmenté.\nPourquoi la taille d'effet ? Regardez à droite : avec un code identique, le p95 de POST /checkout augmente de 53 %, et la p-value vaut 0.0001. Statistiquement, c'est « significatif ». Mais l'effet est petit, d égal 0,19 : ce n'est que du bruit. Avec mille requêtes, presque tout devient significatif.\nNotre détecteur à règles exige donc trois conditions à la fois. Important : ces seuils ont été fixés avant l'expérience, et nous ne les avons jamais ajustés pour obtenir de meilleurs résultats."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "FlipLeft",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "ANALYSE PAR L'IA"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Deux prompts, une sortie JSON imposée"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 104,
+     "w": 410,
+     "h": 110,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "paras": [
+      {
+       "text": "Prompt « naive »",
+       "size": 16,
+       "bold": true,
+       "color": "14213D"
+      },
+      {
+       "text": "Percentiles, erreurs et débit seulement.",
+       "size": 13,
+       "color": "5C677D"
+      },
+      {
+       "text": "Consigne minimale : « régression, amélioration ou stable ? »",
+       "size": 13,
+       "color": "5C677D"
+      }
+     ],
+     "margin": 16,
+     "valign": "top"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 228,
+     "w": 410,
+     "h": 186,
+     "fill": "FFF1D6",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "paras": [
+      {
+       "text": "Prompt « guided »",
+       "size": 16,
+       "bold": true,
+       "color": "A86400",
+       "space_after": 4
+      },
+      {
+       "text": "+ tests statistiques fournis et expliqués",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true
+      },
+      {
+       "text": "+ ordre de grandeur du bruit (10 à 20 % sur le p95)",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true
+      },
+      {
+       "text": "+ « p-value petite ET effet moyen »",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true
+      },
+      {
+       "text": "+ « n'invente aucun nombre »",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true
+      },
+      {
+       "text": "+ cause présentée comme une hypothèse",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true
+      }
+     ],
+     "margin": 16,
+     "valign": "top"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 428,
+     "w": 410,
+     "h": 60,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "Journal de prompts automatique",
+       "size": 13,
+       "bold": true,
+       "color": "14213D"
+      },
+      {
+       "text": "prompt, données, réponse brute, durée, tokens → logs/prompt_journal.jsonl",
+       "size": 12,
+       "color": "5C677D"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "path": "C:\\Users\\amint\\OneDrive\\Desktop\\perf-regression-ai\\presentation\\assets\\llm_json.png",
+     "x": 482,
+     "y": 100,
+     "w": 430,
+     "shadow": false,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 492,
+     "y": 414,
+     "w": 410,
+     "h": 74,
+     "fill": "FCE3E5",
+     "radius": 0.12,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0,
+      "dir": "Bottom"
+     },
+     "paras": [
+      {
+       "text": "⚠️  Erreur réelle détectée par la vérification",
+       "size": 13,
+       "bold": true,
+       "color": "D62839"
+      },
+      {
+       "text": "25,2 → 89,0 sont les p95 globaux. Pour /orders : 19,0 → 98,2.",
+       "size": 12,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 12
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "8 / 14"
+    }
+   ],
+   "notes": "[Personne B — 1 min 15]\nPassons à l'IA. Nous utilisons llama 3.1 8B en local avec Ollama. Nous avons comparé deux prompts.\nLe prompt naïf donne seulement les percentiles, les erreurs et le débit, avec une consigne minimale.\nLe prompt guidé ajoute les tests statistiques avec leur interprétation, l'ordre de grandeur du bruit, l'obligation d'avoir à la fois une petite p-value et un effet moyen, l'interdiction d'inventer des nombres, et demande de présenter les causes comme des hypothèses. Par contre, nous ne lui donnons pas nos seuils exacts : sinon on testerait seulement sa capacité à appliquer une règle.\nÀ droite, une vraie réponse du modèle. Grâce au paramètre format d'Ollama, la sortie respecte toujours notre schéma JSON, ce qui permet de la comparer automatiquement à la vérité terrain. Et regardez les chiffres : pour /orders, le modèle a recopié 25,2 et 89 millisecondes, qui sont les p95 globaux de toute l'application, et non ceux de /orders, qui sont 19 et 98,2. Le verdict est juste, mais les chiffres sont faux : c'est exactement ce que notre vérification automatique détecte."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "RippleCenter",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "ÉVALUATION"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "30 décisions comparées à la vérité terrain"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 100,
+     "w": 276,
+     "h": 118,
+     "fill": "DDF1EE",
+     "radius": 0.08,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "100 %",
+       "size": 44,
+       "font": "Segoe UI Semibold",
+       "color": "1E8C7E"
+      },
+      {
+       "text": "Règles sans IA · exactitude",
+       "size": 13,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 14,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 342,
+     "y": 100,
+     "w": 276,
+     "h": 118,
+     "fill": "FFF1D6",
+     "radius": 0.08,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "80 %",
+       "size": 44,
+       "font": "Segoe UI Semibold",
+       "color": "A86400"
+      },
+      {
+       "text": "LLM · prompt naive · exactitude",
+       "size": 13,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 14,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 636,
+     "y": 100,
+     "w": 276,
+     "h": 118,
+     "fill": "FFF1D6",
+     "radius": 0.08,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "73 %",
+       "size": 44,
+       "font": "Segoe UI Semibold",
+       "color": "A86400"
+      },
+      {
+       "text": "LLM · prompt guided · exactitude",
+       "size": 13,
+       "color": "1D2433"
+      }
+     ],
+     "margin": 14,
+     "align": "center"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 232,
+     "w": 470,
+     "h": 20,
+     "size": 13,
+     "bold": true,
+     "color": "1D2433",
+     "text": "Détection des régressions : précision et rappel"
+    },
+    {
+     "type": "box",
+     "x": 56,
+     "y": 258,
+     "w": 12,
+     "h": 12,
+     "fill": "14213D",
+     "shape": "rect"
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 255,
+     "w": 70,
+     "h": 18,
+     "size": 11,
+     "color": "5C677D",
+     "text": "précision"
+    },
+    {
+     "type": "box",
+     "x": 150,
+     "y": 258,
+     "w": 12,
+     "h": 12,
+     "fill": "FCA311",
+     "shape": "rect"
+    },
+    {
+     "type": "text",
+     "x": 166,
+     "y": 255,
+     "w": 60,
+     "h": 18,
+     "size": 11,
+     "color": "5C677D",
+     "text": "rappel"
+    },
+    {
+     "type": "box",
+     "x": 70,
+     "y": 300.0,
+     "w": 40,
+     "h": 170.0,
+     "fill": "14213D",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 64,
+     "y": 282.0,
+     "w": 52,
+     "h": 16,
+     "size": 10,
+     "bold": true,
+     "color": "14213D",
+     "align": "center",
+     "text": "100 %"
+    },
+    {
+     "type": "box",
+     "x": 116,
+     "y": 300.0,
+     "w": 40,
+     "h": 170.0,
+     "fill": "FCA311",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 110,
+     "y": 282.0,
+     "w": 52,
+     "h": 16,
+     "size": 10,
+     "bold": true,
+     "color": "FCA311",
+     "align": "center",
+     "text": "100 %"
+    },
+    {
+     "type": "text",
+     "x": 60,
+     "y": 474,
+     "w": 112,
+     "h": 16,
+     "size": 10,
+     "color": "1D2433",
+     "align": "center",
+     "text": "Règles sans IA"
+    },
+    {
+     "type": "box",
+     "x": 220,
+     "y": 385.0,
+     "w": 40,
+     "h": 85.0,
+     "fill": "14213D",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 214,
+     "y": 367.0,
+     "w": 52,
+     "h": 16,
+     "size": 10,
+     "bold": true,
+     "color": "14213D",
+     "align": "center",
+     "text": "50 %"
+    },
+    {
+     "type": "box",
+     "x": 266,
+     "y": 300.0,
+     "w": 40,
+     "h": 170.0,
+     "fill": "FCA311",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 260,
+     "y": 282.0,
+     "w": 52,
+     "h": 16,
+     "size": 10,
+     "bold": true,
+     "color": "FCA311",
+     "align": "center",
+     "text": "100 %"
+    },
+    {
+     "type": "text",
+     "x": 210,
+     "y": 474,
+     "w": 112,
+     "h": 16,
+     "size": 10,
+     "color": "1D2433",
+     "align": "center",
+     "text": "LLM naive"
+    },
+    {
+     "type": "box",
+     "x": 370,
+     "y": 399.11,
+     "w": 40,
+     "h": 70.89,
+     "fill": "14213D",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 364,
+     "y": 381.11,
+     "w": 52,
+     "h": 16,
+     "size": 10,
+     "bold": true,
+     "color": "14213D",
+     "align": "center",
+     "text": "42 %"
+    },
+    {
+     "type": "box",
+     "x": 416,
+     "y": 300.0,
+     "w": 40,
+     "h": 170.0,
+     "fill": "FCA311",
+     "shape": "rect",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "with",
+      "dur": 0.6,
+      "delay": 0,
+      "dir": "Down"
+     }
+    },
+    {
+     "type": "text",
+     "x": 410,
+     "y": 282.0,
+     "w": 52,
+     "h": 16,
+     "size": 10,
+     "bold": true,
+     "color": "FCA311",
+     "align": "center",
+     "text": "100 %"
+    },
+    {
+     "type": "text",
+     "x": 360,
+     "y": 474,
+     "w": 112,
+     "h": 16,
+     "size": 10,
+     "color": "1D2433",
+     "align": "center",
+     "text": "LLM guided"
+    },
+    {
+     "type": "line",
+     "x1": 56,
+     "y1": 470,
+     "x2": 500,
+     "y2": 470,
+     "color": "B8C0CF",
+     "weight": 1
+    },
+    {
+     "type": "box",
+     "x": 530,
+     "y": 236,
+     "w": 382,
+     "h": 252,
+     "fill": "FFFFFF",
+     "radius": 0.06,
+     "shadow": true,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Right"
+     },
+     "paras": [
+      {
+       "text": "Qualité des réponses du LLM",
+       "size": 15,
+       "bold": true,
+       "color": "14213D",
+       "space_after": 8
+      },
+      {
+       "text": "Nombres recopiés justes : 115/120 (naive), 104/120 (guided)",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true,
+       "space_after": 6
+      },
+      {
+       "text": "Fausses alertes sur endpoints stables : 0 (règles), 5 (naive), 8 (guided)",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true,
+       "space_after": 6
+      },
+      {
+       "text": "JSON valide : 100 % grâce au schéma imposé",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true,
+       "space_after": 6
+      },
+      {
+       "text": "Stabilité (T = 0,7) : 4/5 endpoints avec le même verdict sur 3 exécutions",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true,
+       "space_after": 6
+      },
+      {
+       "text": "Durée : ~223 s par analyse contre < 1 s pour les règles",
+       "size": 13,
+       "color": "1D2433",
+       "bullet": true
+      }
+     ],
+     "margin": 16,
+     "valign": "top"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "9 / 14"
+    }
+   ],
+   "notes": "[Personne B — 1 min 30]\nVoici les résultats, sur trente décisions : six scénarios fois cinq endpoints.\nLe détecteur à règles, sans IA, obtient 100 % d'exactitude. Le LLM obtient 80 % avec le prompt naïf et 73 % avec le prompt guidé.\nÀ gauche, la précision et le rappel sur les régressions. Le rappel du LLM est de 100 % et 100 % : il ne rate presque aucune vraie régression. Mais sa précision n'est que de 50 % et 42 % : il voit des régressions partout. Le LLM fait 5 et 8 fausses alertes sur des endpoints stables, contre 0 pour les règles.\nSurprise : le prompt guidé, plus long et plus détaillé, fait moins bien que le prompt naïf. Avec plus de chiffres et de consignes, ce petit modèle de 8 milliards de paramètres se perd davantage : plus de fausses alertes et plus de nombres mal recopiés. Plus de prompt engineering n'est donc pas toujours mieux.\nCôté qualité : le JSON est toujours valide grâce au schéma, mais seulement 115/120 et 104/120 nombres sont recopiés correctement. Et chaque analyse prend environ 223 secondes sur notre carte graphique de 4 Go."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "DoorsVertical",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "ESPRIT CRITIQUE"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Ce que l'IA fait de travers"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 104,
+     "w": 276,
+     "h": 300,
+     "fill": "FCE3E5",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0,
+      "dir": "Bottom"
+     }
+    },
+    {
+     "type": "box",
+     "x": 66,
+     "y": 120,
+     "w": 54,
+     "h": 54,
+     "fill": "FFFFFF",
+     "shape": "oval",
+     "text": "🚨",
+     "font": "Segoe UI Emoji",
+     "size": 24,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "GrowAndTurn",
+      "trigger": "with",
+      "dur": 0.5,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 130,
+     "y": 132,
+     "w": 180,
+     "h": 30,
+     "size": 17,
+     "bold": true,
+     "color": "D62839",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Fausses alertes"
+    },
+    {
+     "type": "text",
+     "x": 66,
+     "y": 188,
+     "w": 240,
+     "h": 130,
+     "size": 14,
+     "italic": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "« La latence a augmenté de 23,3% et l'effet est moyen, ce qui suggère que la différence n'est pas due au hasard. »"
+    },
+    {
+     "type": "text",
+     "x": 66,
+     "y": 320,
+     "w": 240,
+     "h": 76,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "GET /products (baseline) : stable en réalité"
+    },
+    {
+     "type": "box",
+     "x": 342,
+     "y": 104,
+     "w": 276,
+     "h": 300,
+     "fill": "FFF1D6",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 360,
+     "y": 120,
+     "w": 54,
+     "h": 54,
+     "fill": "FFFFFF",
+     "shape": "oval",
+     "text": "🔢",
+     "font": "Segoe UI Emoji",
+     "size": 24,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "GrowAndTurn",
+      "trigger": "with",
+      "dur": 0.5,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 424,
+     "y": 132,
+     "w": 180,
+     "h": 30,
+     "size": 17,
+     "bold": true,
+     "color": "A86400",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Nombres mal recopiés"
+    },
+    {
+     "type": "text",
+     "x": 360,
+     "y": 188,
+     "w": 240,
+     "h": 130,
+     "size": 14,
+     "italic": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "5 (naive) et 16 (guided) valeurs fausses sur 120, alors qu'elles sont sous ses yeux"
+    },
+    {
+     "type": "text",
+     "x": 360,
+     "y": 320,
+     "w": 240,
+     "h": 76,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Exemple : v1_p95_ms de GET /orders : l'IA dit 24.2, la vraie valeur est 18.8"
+    },
+    {
+     "type": "box",
+     "x": 636,
+     "y": 104,
+     "w": 276,
+     "h": 300,
+     "fill": "DCE3F0",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 654,
+     "y": 120,
+     "w": 54,
+     "h": 54,
+     "fill": "FFFFFF",
+     "shape": "oval",
+     "text": "🕵️",
+     "font": "Segoe UI Emoji",
+     "size": 24,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "GrowAndTurn",
+      "trigger": "with",
+      "dur": 0.5,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 718,
+     "y": 132,
+     "w": 180,
+     "h": 30,
+     "size": 17,
+     "bold": true,
+     "color": "14213D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Causes inventées"
+    },
+    {
+     "type": "text",
+     "x": 654,
+     "y": 188,
+     "w": 240,
+     "h": 130,
+     "size": 14,
+     "italic": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "« Requêtes N+1 ou appel externe synchrone »"
+    },
+    {
+     "type": "text",
+     "x": 654,
+     "y": 320,
+     "w": 240,
+     "h": 76,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "proposé pour GET /products (baseline) : une hypothèse, pas un fait"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 420,
+     "w": 864,
+     "h": 66,
+     "fill": "14213D",
+     "radius": 0.14,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "L'IA rédige bien, mais elle ne doit pas décider seule.",
+       "size": 19,
+       "bold": true,
+       "color": "FCA311"
+      },
+      {
+       "text": "Chaque rapport est vérifié par le code, puis validé par un humain (validation.csv).",
+       "size": 13,
+       "color": "FFFFFF"
+      }
+     ],
+     "margin": 16
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "10 / 14"
+    }
+   ],
+   "notes": "[Personne A — 1 min 15]\nLe sujet insiste sur l'esprit critique, alors regardons les erreurs concrètes de l'IA.\nPremier type : les fausses alertes. Par exemple, sur GET /products dans le scénario baseline, l'IA annonce une régression alors que l'endpoint est stable. Sa justification cite des pourcentages, mais ignore la taille d'effet.\nDeuxième type : les nombres mal recopiés. On lui demande de recopier des valeurs qu'elle a sous les yeux, et elle se trompe quand même 5 fois avec le prompt naïf et 16 fois avec le prompt guidé. Sans notre vérification automatique, ces erreurs passeraient dans le rapport.\nTroisième type : les causes inventées. L'IA propose des explications plausibles, comme des requêtes N+1, sur des endpoints où il n'y en a pas.\nConclusion : l'IA rédige de bons rapports lisibles, mais elle ne doit pas décider seule."
+  },
+  {
+   "bg": "14213D",
+   "transition": "Curtains",
+   "transition_dur": 1.6,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "FCA311",
+     "font": "Segoe UI",
+     "text": "INCIDENT RÉEL"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "FFFFFF",
+     "text": "Quand la machine de mesure est occupée"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 116,
+     "w": 380,
+     "h": 210,
+     "fill": "22325A",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "paras": [
+      {
+       "text": "50 %",
+       "size": 72,
+       "font": "Segoe UI Semibold",
+       "color": "FF6B6B"
+      },
+      {
+       "text": "exactitude des règles quand les mesures sont prises pendant que le LLM tourne",
+       "size": 14,
+       "color": "FFFFFF"
+      }
+     ],
+     "margin": 20,
+     "align": "center"
+    },
+    {
+     "type": "box",
+     "x": 452,
+     "y": 196,
+     "w": 56,
+     "h": 50,
+     "fill": "FCA311",
+     "shape": "arrow",
+     "anim": {
+      "effect": "Wipe",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0,
+      "dir": "Left"
+     }
+    },
+    {
+     "type": "box",
+     "x": 532,
+     "y": 116,
+     "w": 380,
+     "h": 210,
+     "fill": "22325A",
+     "radius": 0.06,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Right"
+     },
+     "paras": [
+      {
+       "text": "100 %",
+       "size": 72,
+       "font": "Segoe UI Semibold",
+       "color": "2EC4B6"
+      },
+      {
+       "text": "mêmes règles, mêmes scénarios, mesures refaites sur une machine au repos",
+       "size": 14,
+       "color": "FFFFFF"
+      }
+     ],
+     "margin": 20,
+     "align": "center"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 346,
+     "w": 864,
+     "h": 30,
+     "size": 17,
+     "bold": true,
+     "color": "FCA311",
+     "align": "center",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Médiane de la v1 : 132,2 ms au lieu de 10,7 ms  →  12 fausses alertes"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 394,
+     "w": 864,
+     "h": 94,
+     "fill": "22325A",
+     "radius": 0.1,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0
+     },
+     "paras": [
+      {
+       "text": "Leçon : un test de charge mesure aussi la machine.",
+       "size": 16,
+       "bold": true,
+       "color": "FFFFFF"
+      },
+      {
+       "text": "Correction : détection des gels → code de sortie 2 « mesure non fiable ».",
+       "size": 13,
+       "color": "B8C2D9"
+      },
+      {
+       "text": "Limite : un ralentissement continu de la machine n'est pas encore détecté automatiquement.",
+       "size": 13,
+       "color": "B8C2D9"
+      }
+     ],
+     "margin": 18
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8D99B3",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8D99B3",
+     "align": "right",
+     "text": "11 / 14"
+    }
+   ],
+   "notes": "[Personne A — 1 min]\nNous voulons aussi vous montrer une erreur qui ne vient pas de l'IA, mais de nous. Pendant le projet, des tests de charge ont tourné en même temps que le LLM, qui occupe le processeur et la carte graphique.\nRésultat : avec exactement les mêmes règles, l'exactitude est tombée à 50 %, avec 12 fausses alertes. La médiane de la version 1 était de 132,2 millisecondes au lieu de 10,7. Après avoir refait les mesures sur une machine au repos, nous sommes revenus à 100 %.\nLa leçon : un test de charge mesure aussi la machine. Nous avons ajouté une détection des gels qui déclare la mesure non fiable, avec un code de sortie 2. Mais cette détection ne repère pas encore un ralentissement continu : c'est une limite que nous assumons."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "FerrisWheelLeft",
+   "transition_dur": 1.2,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "REPRODUCTIBILITÉ"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Une porte de performance en intégration continue"
+    },
+    {
+     "type": "image",
+     "path": "C:\\Users\\amint\\OneDrive\\Desktop\\perf-regression-ai\\presentation\\assets\\terminal.png",
+     "x": 48,
+     "y": 104,
+     "w": 470,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 108,
+     "w": 46,
+     "h": 46,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "🧪",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.3,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 110,
+     "w": 314,
+     "h": 22,
+     "size": 15,
+     "bold": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "9 tests unitaires pytest"
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 133,
+     "w": 314,
+     "h": 40,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "lecture JTL, statistiques, règles, vérification de l'IA"
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 186,
+     "w": 46,
+     "h": 46,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "⚙️",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.3,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 188,
+     "w": 314,
+     "h": 22,
+     "size": 15,
+     "bold": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "GitHub Actions"
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 211,
+     "w": 314,
+     "h": 40,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "baseline → code 0 (passe), régression → code 1 (bloque)"
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 264,
+     "w": 46,
+     "h": 46,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "🚦",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.3,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 266,
+     "w": 314,
+     "h": 22,
+     "size": 15,
+     "bold": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Code 2"
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 289,
+     "w": 314,
+     "h": 40,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "mesure non fiable : relancer au lieu de conclure"
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 342,
+     "w": 46,
+     "h": 46,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "📘",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.3,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 344,
+     "w": 314,
+     "h": 22,
+     "size": 15,
+     "bold": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "README + journal de prompts"
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 367,
+     "w": 314,
+     "h": 40,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "pour refaire la démonstration pas à pas"
+    },
+    {
+     "type": "box",
+     "x": 540,
+     "y": 420,
+     "w": 46,
+     "h": 46,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "🔒",
+     "font": "Segoe UI Emoji",
+     "size": 20,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.3,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 422,
+     "w": 314,
+     "h": 22,
+     "size": 15,
+     "bold": true,
+     "color": "1D2433",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "Pas de LLM en CI"
+    },
+    {
+     "type": "text",
+     "x": 598,
+     "y": 445,
+     "w": 314,
+     "h": 40,
+     "size": 12,
+     "color": "5C677D",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "with",
+      "dur": 0.45,
+      "delay": 0
+     },
+     "text": "un runner n'a ni GPU ni Ollama : règles seulement"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "12 / 14"
+    }
+   ],
+   "notes": "[Personne B — 45 s]\nPour la reproductibilité, tout est dans un dépôt Git avec un README. Neuf tests unitaires vérifient la partie déterministe : lecture des fichiers, statistiques, règles et vérification de l'IA.\nNous avons aussi une porte de performance en intégration continue avec GitHub Actions. Sur la capture, vous voyez les vraies sorties : la baseline passe avec le code 0, le scénario avec régressions est bloqué avec le code 1. Le code 2 signifie que la mesure n'est pas fiable et qu'il faut relancer.\nLe LLM n'est pas utilisé en CI : les runners n'ont ni GPU ni Ollama. Dans notre conception, l'IA sert au rapport, et les règles servent à la décision automatique."
+  },
+  {
+   "bg": "F4F6FB",
+   "transition": "PageCurlDoubleLeft",
+   "transition_dur": 1.4,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "A86400",
+     "font": "Segoe UI",
+     "text": "BILAN"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "1D2433",
+     "text": "Coûts, limites et éthique"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 104,
+     "w": 426,
+     "h": 146,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 66,
+     "y": 122,
+     "w": 50,
+     "h": 50,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "💰",
+     "font": "Segoe UI Emoji",
+     "size": 22,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 130,
+     "y": 130,
+     "w": 320,
+     "h": 28,
+     "size": 18,
+     "bold": true,
+     "color": "14213D",
+     "text": "Coût"
+    },
+    {
+     "type": "text",
+     "x": 130,
+     "y": 162,
+     "w": 326,
+     "h": 80,
+     "size": 13,
+     "color": "5C677D",
+     "text": "~223 s par analyse IA sur une carte de 4 Go, contre moins d'une seconde pour les règles. Gratuit et local."
+    },
+    {
+     "type": "box",
+     "x": 486,
+     "y": 104,
+     "w": 426,
+     "h": 146,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 504,
+     "y": 122,
+     "w": 50,
+     "h": 50,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "⚠️",
+     "font": "Segoe UI Emoji",
+     "size": 22,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 568,
+     "y": 130,
+     "w": 320,
+     "h": 28,
+     "size": 18,
+     "bold": true,
+     "color": "14213D",
+     "text": "Limites"
+    },
+    {
+     "type": "text",
+     "x": 568,
+     "y": 162,
+     "w": 326,
+     "h": 80,
+     "size": 13,
+     "color": "5C677D",
+     "text": "Modèle 8B : fausses alertes, nombres faux, et le prompt guidé fait moins bien que le naïf. 6 scénarios seulement. CI partagée bruitée."
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 264,
+     "w": 426,
+     "h": 146,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 66,
+     "y": 282,
+     "w": 50,
+     "h": 50,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "🔒",
+     "font": "Segoe UI Emoji",
+     "size": 22,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 130,
+     "y": 290,
+     "w": 320,
+     "h": 28,
+     "size": 18,
+     "bold": true,
+     "color": "14213D",
+     "text": "Éthique"
+    },
+    {
+     "type": "text",
+     "x": 130,
+     "y": 322,
+     "w": 326,
+     "h": 80,
+     "size": 13,
+     "color": "5C677D",
+     "text": "Les données restent en local. Une IA ne doit pas bloquer une mise en production sans validation humaine."
+    },
+    {
+     "type": "box",
+     "x": 486,
+     "y": 264,
+     "w": 426,
+     "h": 146,
+     "fill": "FFFFFF",
+     "radius": 0.08,
+     "shadow": true,
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.4,
+      "delay": 0
+     }
+    },
+    {
+     "type": "box",
+     "x": 504,
+     "y": 282,
+     "w": 50,
+     "h": 50,
+     "fill": "FFF1D6",
+     "shape": "oval",
+     "text": "🚀",
+     "font": "Segoe UI Emoji",
+     "size": 22,
+     "align": "center",
+     "color": "1D2433",
+     "margin": 0
+    },
+    {
+     "type": "text",
+     "x": 568,
+     "y": 290,
+     "w": 320,
+     "h": 28,
+     "size": 18,
+     "bold": true,
+     "color": "14213D",
+     "text": "Pistes"
+    },
+    {
+     "type": "text",
+     "x": 568,
+     "y": 322,
+     "w": 326,
+     "h": 80,
+     "size": 13,
+     "color": "5C677D",
+     "text": "Modèle plus grand ou cloud, historique de plusieurs exécutions, détection des ralentissements continus, Grafana."
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 440,
+     "w": 864,
+     "h": 50,
+     "size": 24,
+     "font": "Segoe UI Semibold",
+     "color": "A86400",
+     "align": "center",
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0
+     },
+     "text": "Les statistiques décident, l'IA explique, l'humain valide."
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8A93A6",
+     "align": "right",
+     "text": "13 / 14"
+    }
+   ],
+   "notes": "[Personne B — 1 min]\nPour conclure, notre bilan. Le coût : environ 223 secondes par analyse avec l'IA, contre moins d'une seconde pour les règles ; en échange, c'est gratuit et local.\nLes limites : un modèle de 8 milliards de paramètres fait des fausses alertes et recopie mal certains nombres, et un prompt plus riche ne l'aide pas. Notre évaluation ne porte que sur six scénarios, et les runners de CI sont bruités.\nL'éthique : nos données de performance ne quittent pas la machine, et selon nous une IA ne doit jamais bloquer une mise en production sans validation humaine.\nComme pistes, on pourrait tester un modèle plus grand, comparer plusieurs exécutions dans le temps, ou brancher Grafana.\nNotre conclusion tient en une phrase : les statistiques décident, l'IA explique, l'humain valide."
+  },
+  {
+   "bg": "14213D",
+   "transition": "Honeycomb",
+   "transition_dur": 1.6,
+   "elements": [
+    {
+     "type": "text",
+     "x": 48,
+     "y": 24,
+     "w": 864,
+     "h": 18,
+     "size": 11,
+     "bold": true,
+     "color": "FCA311",
+     "font": "Segoe UI",
+     "text": "DÉMONSTRATION"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 42,
+     "w": 864,
+     "h": 50,
+     "size": 28,
+     "font": "Segoe UI Semibold",
+     "color": "FFFFFF",
+     "text": "Démonstration, puis vos questions"
+    },
+    {
+     "type": "box",
+     "x": 48,
+     "y": 110,
+     "w": 470,
+     "h": 220,
+     "fill": "22325A",
+     "radius": 0.05,
+     "anim": {
+      "effect": "Fly",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0,
+      "dir": "Left"
+     },
+     "paras": [
+      {
+       "text": "1.  python -m pytest -q",
+       "size": 13,
+       "font": "Consolas",
+       "color": "FFFFFF",
+       "space_after": 12
+      },
+      {
+       "text": "2.  python scripts/run_load.py --scenarios mixed",
+       "size": 13,
+       "font": "Consolas",
+       "color": "FFFFFF",
+       "space_after": 12
+      },
+      {
+       "text": "3.  python analyze.py results/mixed/v1.jtl.csv \u000b    results/mixed/v2.jtl.csv",
+       "size": 13,
+       "font": "Consolas",
+       "color": "FFFFFF",
+       "space_after": 12
+      },
+      {
+       "text": "4.  start reports/mixed/report.html",
+       "size": 13,
+       "font": "Consolas",
+       "color": "FFFFFF",
+       "space_after": 12
+      }
+     ],
+     "margin": 20,
+     "valign": "middle"
+    },
+    {
+     "type": "image",
+     "path": "C:\\Users\\amint\\OneDrive\\Desktop\\perf-regression-ai\\presentation\\assets\\report.png",
+     "x": 540,
+     "y": 110,
+     "w": 372,
+     "h": 270,
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0
+     }
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 396,
+     "w": 864,
+     "h": 66,
+     "size": 44,
+     "font": "Segoe UI Semibold",
+     "color": "FFFFFF",
+     "align": "center",
+     "anim": {
+      "effect": "Zoom",
+      "trigger": "after",
+      "dur": 0.6,
+      "delay": 0
+     },
+     "text": "Merci !"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 462,
+     "w": 864,
+     "h": 30,
+     "size": 22,
+     "color": "FCA311",
+     "align": "center",
+     "anim": {
+      "effect": "Fade",
+      "trigger": "after",
+      "dur": 0.5,
+      "delay": 0
+     },
+     "text": "Des questions ?"
+    },
+    {
+     "type": "text",
+     "x": 48,
+     "y": 512,
+     "w": 600,
+     "h": 16,
+     "size": 9,
+     "color": "8D99B3",
+     "text": "Sujet 11 · Analyse de performance et détection de régressions par IA"
+    },
+    {
+     "type": "text",
+     "x": 812,
+     "y": 512,
+     "w": 100,
+     "h": 16,
+     "size": 9,
+     "color": "8D99B3",
+     "align": "right",
+     "text": "14 / 14"
+    }
+   ],
+   "notes": "[Personne A puis Personne B — démonstration 2 à 3 min]\nPersonne A : Nous allons maintenant vous faire une courte démonstration. D'abord les tests unitaires, qui passent tous. Ensuite, un test de charge sur le scénario mixed : Locust charge la version 1, puis la version 2. Pendant ce temps, rien d'autre ne tourne sur la machine.\nPersonne B : Puis l'analyse. Le détecteur à règles et le LLM travaillent sur les mêmes chiffres. On ouvre le rapport HTML : le tableau calculé par pandas, le verdict de l'IA, ses hypothèses de goulots d'étranglement, et surtout la vérification automatique qui signale les nombres faux.\n(Si le temps manque, ouvrir directement le rapport déjà généré dans reports/mixed/report.html.)\nPersonne A : Merci pour votre attention. Nous sommes prêts à répondre à vos questions."
+  }
+ ]
+}

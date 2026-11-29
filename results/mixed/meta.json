@@ -1,0 +1,7 @@
+{
+  "scenario": "mixed",
+  "description": "Combinaison : N+1 sur /orders, erreurs sur /checkout et amélioration de /search.",
+  "users": 20,
+  "duration": "30s",
+  "executed_at": "2026-11-25T17:34:28+00:00"
+}

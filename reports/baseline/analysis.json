@@ -1,0 +1,45 @@
+{
+  "name": "baseline",
+  "global_v1": {
+    "requests": 1401,
+    "duration_s": 29.5,
+    "throughput_rps": 47.5,
+    "error_rate_pct": 0.21,
+    "p50_ms": 11.0,
+    "p95_ms": 28.8,
+    "p99_ms": 61.5
+  },
+  "global_v2": {
+    "requests": 1399,
+    "duration_s": 29.6,
+    "throughput_rps": 47.22,
+    "error_rate_pct": 0.07,
+    "p50_ms": 10.7,
+    "p95_ms": 26.1,
+    "p99_ms": 144.9
+  },
+  "rules": {
+    "GET /orders": {
+      "status": "stable",
+      "reasons": []
+    },
+    "GET /products": {
+      "status": "stable",
+      "reasons": []
+    },
+    "GET /products/{id}": {
+      "status": "stable",
+      "reasons": []
+    },
+    "GET /search": {
+      "status": "stable",
+      "reasons": []
+    },
+    "POST /checkout": {
+      "status": "stable",
+      "reasons": []
+    }
+  },
+  "llm": null,
+  "checks": null
+}

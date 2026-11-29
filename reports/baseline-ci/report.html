@@ -1,0 +1,19 @@
+<!doctype html><meta charset='utf-8'><title>Rapport baseline</title><style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1b2330}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.5rem 0}th,td{border:1px solid #dfe3ea;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#f1f3f7}code{background:#eef1f8;padding:0 .25rem;border-radius:3px}blockquote{border-left:4px solid #2747c7;margin:1rem 0;padding:.3rem 1rem;background:#f4f6fc}</style><h1>Rapport de performance : baseline</h1>
+<h2>Vue globale</h2>
+<table><tr><th></th><th>v1</th><th>v2</th></tr>
+<tr><td>Requêtes</td><td>1391</td><td>1394</td></tr>
+<tr><td>Débit (req/s)</td><td>47.4</td><td>46.96</td></tr>
+<tr><td>p50 (ms)</td><td>10.2</td><td>10.4</td></tr>
+<tr><td>p95 (ms)</td><td>24.2</td><td>26.9</td></tr>
+<tr><td>p99 (ms)</td><td>35.5</td><td>164.9</td></tr>
+<tr><td>Erreurs (%)</td><td>0.22</td><td>0.07</td></tr>
+</table>
+<h2>Comparaison par endpoint (calculée par pandas/scipy)</h2>
+<table><tr><th>Endpoint</th><th>p95 v1</th><th>p95 v2</th><th>Δ p95</th><th>Cliff d</th><th>MW p</th><th>Erreurs v1</th><th>Erreurs v2</th><th>Fisher p</th><th>Règles</th></tr>
+<tr><td><code>GET /orders</code></td><td>18.8</td><td>17.9</td><td>-4.8 %</td><td>0.143</td><td>0.0185123</td><td>0 %</td><td>0 %</td><td>1</td><td>⚪ stable</td></tr>
+<tr><td><code>GET /products</code></td><td>18.9</td><td>23.3</td><td>23.3 %</td><td>0.088</td><td>0.0372671</td><td>0 %</td><td>0 %</td><td>1</td><td>⚪ stable</td></tr>
+<tr><td><code>GET /products/{id}</code></td><td>20.2</td><td>18.3</td><td>-9.4 %</td><td>0.122</td><td>0.00391413</td><td>0 %</td><td>0 %</td><td>1</td><td>⚪ stable</td></tr>
+<tr><td><code>GET /search</code></td><td>26.5</td><td>24.6</td><td>-7.2 %</td><td>0.068</td><td>0.26263</td><td>0 %</td><td>0 %</td><td>1</td><td>⚪ stable</td></tr>
+<tr><td><code>POST /checkout</code></td><td>28.7</td><td>43.9</td><td>53 %</td><td>0.19</td><td>1.0e-04</td><td>1.03 %</td><td>0.37 %</td><td>0.624616</td><td>⚪ stable</td></tr>
+</table>
+<p>_Analyse IA désactivée (--no-llm)._</p>

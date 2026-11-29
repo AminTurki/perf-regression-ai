@@ -1,0 +1,63 @@
+# Porte de performance en intégration continue.
+# - tests unitaires de l'analyseur ;
+# - pour chaque scénario : test de charge v1 puis v2, analyse par le détecteur à règles ;
+# - le job vérifie que la CI bloque bien quand une régression est injectée
+#   (code 1 attendu) et laisse passer la version sans régression (code 0).
+# Le LLM n'est pas utilisé ici : un runner GitHub n'a ni GPU ni Ollama.
+# Le rapport complet est publié comme artefact du job.
+
+name: perf-gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  perf-gate:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scenario: baseline
+            expected_exit: 0
+          - scenario: slow-endpoint
+            expected_exit: 1
+          - scenario: errors
+            expected_exit: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Test de charge v1 / v2
+        run: python scripts/run_load.py --scenarios ${{ matrix.scenario }} --duration 30s --out ci-results
+      - name: Analyse et porte de régression
+        run: |
+          set +e
+          python analyze.py ci-results/${{ matrix.scenario }}/v1.jtl.csv ci-results/${{ matrix.scenario }}/v2.jtl.csv \
+            --no-llm --fail-on-regression --out ci-report
+          code=$?
+          cat ci-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code de sortie : $code (attendu : ${{ matrix.expected_exit }})"
+          test "$code" -eq "${{ matrix.expected_exit }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-report-${{ matrix.scenario }}
+          path: ci-report/

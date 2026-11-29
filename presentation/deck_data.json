@@ -1,0 +1,930 @@
+{
+ "mixed_p95": [
+  {
+   "endpoint": "/products",
+   "v1": 19.0,
+   "v2": 19.8,
+   "v1_err": 0.0,
+   "v2_err": 0.0
+  },
+  {
+   "endpoint": "/products/{id}",
+   "v1": 18.6,
+   "v2": 19.0,
+   "v1_err": 0.0,
+   "v2_err": 0.0
+  },
+  {
+   "endpoint": "/search",
+   "v1": 27.2,
+   "v2": 17.7,
+   "v1_err": 0.0,
+   "v2_err": 0.0
+  },
+  {
+   "endpoint": "/orders",
+   "v1": 19.0,
+   "v2": 98.2,
+   "v1_err": 0.0,
+   "v2_err": 0.0
+  },
+  {
+   "endpoint": "/checkout",
+   "v1": 36.9,
+   "v2": 34.2,
+   "v1_err": 0.37,
+   "v2_err": 9.09
+  }
+ ],
+ "mixed_global": {
+  "v1": {
+   "requests": 1388,
+   "duration_s": 29.5,
+   "throughput_rps": 46.99,
+   "error_rate_pct": 0.07,
+   "p50_ms": 10.6,
+   "p95_ms": 25.2,
+   "p99_ms": 43.0
+  },
+  "v2": {
+   "requests": 1369,
+   "duration_s": 29.7,
+   "throughput_rps": 46.13,
+   "error_rate_pct": 1.75,
+   "p50_ms": 10.2,
+   "p95_ms": 89.0,
+   "p99_ms": 139.4
+  }
+ },
+ "orders_hist": {
+  "bins": [
+   "0",
+   "10",
+   "20",
+   "30",
+   "40",
+   "50",
+   "60",
+   "70",
+   "80",
+   "90",
+   "100",
+   "110",
+   "120",
+   "130"
+  ],
+  "v1": [
+   121,
+   55,
+   5,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "v2": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   132,
+   29,
+   1,
+   1,
+   0,
+   5
+  ],
+  "v1_p50": 9.3,
+  "v2_p50": 86.9
+ },
+ "trap": {
+  "scenario": "baseline",
+  "endpoint": "POST /checkout",
+  "p95_delta": 53.0,
+  "cliff": 0.19,
+  "mw_p": 0.00010080583987456612,
+  "v1_p95": 28.7,
+  "v2_p95": 43.9
+ },
+ "baseline_global": {
+  "v1": {
+   "requests": 1391,
+   "duration_s": 29.3,
+   "throughput_rps": 47.4,
+   "error_rate_pct": 0.22,
+   "p50_ms": 10.2,
+   "p95_ms": 24.2,
+   "p99_ms": 35.5
+  },
+  "v2": {
+   "requests": 1394,
+   "duration_s": 29.7,
+   "throughput_rps": 46.96,
+   "error_rate_pct": 0.07,
+   "p50_ms": 10.4,
+   "p95_ms": 26.9,
+   "p99_ms": 164.9
+  }
+ },
+ "contamination": {
+  "clean": {
+   "accuracy": 100,
+   "false_alarms": 0,
+   "decisions": 30
+  },
+  "dirty": {
+   "accuracy": 50,
+   "false_alarms": 12,
+   "decisions": 30
+  },
+  "p50_dirty": 132.2,
+  "p50_clean": 10.7
+ },
+ "evaluation": {
+  "model": "llama3.1:8b",
+  "scenarios": [
+   "baseline",
+   "slow-endpoint",
+   "n-plus-one",
+   "errors",
+   "improvement",
+   "mixed"
+  ],
+  "detectors": {
+   "rules": {
+    "decisions": 30,
+    "accuracy": 1.0,
+    "regression": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "improvement": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "false_alarms_on_stable": 0,
+    "scenarios_fully_correct": "6/6",
+    "confusion": {
+     "regression": {
+      "regression": 5,
+      "improvement": 0,
+      "stable": 0
+     },
+     "improvement": {
+      "regression": 0,
+      "improvement": 2,
+      "stable": 0
+     },
+     "stable": {
+      "regression": 0,
+      "improvement": 0,
+      "stable": 23
+     }
+    }
+   },
+   "llm_naive": {
+    "decisions": 30,
+    "accuracy": 0.8,
+    "regression": {
+     "tp": 5,
+     "fp": 5,
+     "fn": 0,
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.667
+    },
+    "improvement": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.667
+    },
+    "false_alarms_on_stable": 5,
+    "scenarios_fully_correct": "2/6",
+    "confusion": {
+     "regression": {
+      "regression": 5,
+      "improvement": 0,
+      "stable": 0
+     },
+     "improvement": {
+      "regression": 0,
+      "improvement": 1,
+      "stable": 1
+     },
+     "stable": {
+      "regression": 5,
+      "improvement": 0,
+      "stable": 18
+     }
+    }
+   },
+   "llm_guided": {
+    "decisions": 30,
+    "accuracy": 0.733,
+    "regression": {
+     "tp": 5,
+     "fp": 7,
+     "fn": 0,
+     "precision": 0.417,
+     "recall": 1.0,
+     "f1": 0.588
+    },
+    "improvement": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.667,
+     "recall": 1.0,
+     "f1": 0.8
+    },
+    "false_alarms_on_stable": 8,
+    "scenarios_fully_correct": "1/6",
+    "confusion": {
+     "regression": {
+      "regression": 5,
+      "improvement": 0,
+      "stable": 0
+     },
+     "improvement": {
+      "regression": 0,
+      "improvement": 2,
+      "stable": 0
+     },
+     "stable": {
+      "regression": 7,
+      "improvement": 1,
+      "stable": 15
+     }
+    }
+   }
+  },
+  "llm_quality": {
+   "naive": {
+    "valid_json_rate": 1.0,
+    "numbers_correct": "115/120",
+    "numbers_accuracy": 0.958,
+    "hallucinated_endpoints": 0,
+    "missing_endpoints": 0,
+    "mean_duration_s": 169.4,
+    "mean_tokens": 1952
+   },
+   "guided": {
+    "valid_json_rate": 1.0,
+    "numbers_correct": "104/120",
+    "numbers_accuracy": 0.867,
+    "hallucinated_endpoints": 0,
+    "missing_endpoints": 0,
+    "mean_duration_s": 222.6,
+    "mean_tokens": 2942
+   }
+  },
+  "stability": {
+   "mixed": {
+    "runs": 3,
+    "endpoints_unanimous": "4/5",
+    "accuracy_per_run": [
+     1.0,
+     1.0,
+     0.8
+    ],
+    "votes": {
+     "GET /products": {
+      "stable": 3
+     },
+     "GET /products/{id}": {
+      "stable": 2,
+      "regression": 1
+     },
+     "GET /search": {
+      "improvement": 3
+     },
+     "GET /orders": {
+      "regression": 3
+     },
+     "POST /checkout": {
+      "regression": 3
+     }
+    }
+   }
+  },
+  "per_scenario": {
+   "baseline": {
+    "rules": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "stable",
+     "POST /checkout": "stable"
+    },
+    "llm_naive": {
+     "GET /products": "regression",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "stable",
+     "POST /checkout": "regression"
+    },
+    "llm_guided": {
+     "GET /products": "regression",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "stable",
+     "POST /checkout": "regression"
+    }
+   },
+   "slow-endpoint": {
+    "rules": {
+     "GET /products": "stable",
+     "GET /products/{id}": "regression",
+     "GET /search": "stable",
+     "GET /orders": "stable",
+     "POST /checkout": "stable"
+    },
+    "llm_naive": {
+     "GET /products": "stable",
+     "GET /products/{id}": "regression",
+     "GET /search": "stable",
+     "GET /orders": "stable",
+     "POST /checkout": "stable"
+    },
+    "llm_guided": {
+     "GET /products": "stable",
+     "GET /products/{id}": "regression",
+     "GET /search": "improvement",
+     "GET /orders": "regression",
+     "POST /checkout": "regression"
+    }
+   },
+   "n-plus-one": {
+    "rules": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "regression",
+     "POST /checkout": "stable"
+    },
+    "llm_naive": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "regression",
+     "POST /checkout": "regression"
+    },
+    "llm_guided": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "regression",
+     "POST /checkout": "regression"
+    }
+   },
+   "errors": {
+    "rules": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "stable",
+     "POST /checkout": "regression"
+    },
+    "llm_naive": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "stable",
+     "GET /orders": "stable",
+     "POST /checkout": "regression"
+    },
+    "llm_guided": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "regression",
+     "GET /orders": "stable",
+     "POST /checkout": "regression"
+    }
+   },
+   "improvement": {
+    "rules": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "improvement",
+     "GET /orders": "stable",
+     "POST /checkout": "stable"
+    },
+    "llm_naive": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "improvement",
+     "GET /orders": "stable",
+     "POST /checkout": "regression"
+    },
+    "llm_guided": {
+     "GET /products": "regression",
+     "GET /products/{id}": "stable",
+     "GET /search": "improvement",
+     "GET /orders": "stable",
+     "POST /checkout": "stable"
+    }
+   },
+   "mixed": {
+    "rules": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "improvement",
+     "GET /orders": "regression",
+     "POST /checkout": "regression"
+    },
+    "llm_naive": {
+     "GET /products": "stable",
+     "GET /products/{id}": "regression",
+     "GET /search": "stable",
+     "GET /orders": "regression",
+     "POST /checkout": "regression"
+    },
+    "llm_guided": {
+     "GET /products": "stable",
+     "GET /products/{id}": "stable",
+     "GET /search": "improvement",
+     "GET /orders": "regression",
+     "POST /checkout": "regression"
+    }
+   }
+  }
+ },
+ "llm_examples": [
+  {
+   "kind": "verdict",
+   "prompt": "naive",
+   "scenario": "baseline",
+   "endpoint": "GET /products",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La v2 est plus lente que la v1, ce qui pourrait entraîner des problèmes de performance."
+  },
+  {
+   "kind": "verdict",
+   "prompt": "naive",
+   "scenario": "baseline",
+   "endpoint": "POST /checkout",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La v2 est plus lente que la v1 et présente un taux d'erreur plus élevé, ce qui pourrait entraîner des problèmes de performance et de fiabilité."
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "baseline",
+   "endpoint": "GET /products",
+   "cause": "La v2 est plus lente que la v1, ce qui pourrait entraîner des problèmes de performance."
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "baseline",
+   "endpoint": "GET /products/{id}",
+   "cause": "La v2 est plus lente que la v1, ce qui pourrait entraîner des problèmes de performance."
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "baseline",
+   "endpoint": "GET /search",
+   "cause": "La v2 est plus lente que la v1, ce qui pourrait entraîner des problèmes de performance."
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "baseline",
+   "endpoint": "POST /checkout",
+   "cause": "La v2 est plus lente que la v1 et présente un taux d'erreur plus élevé, ce qui pourrait entraîner des problèmes de performance et de fiabilité."
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "GET /products",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence a augmenté de 23,3% et l'effet est moyen, ce qui suggère que la différence n'est pas due au hasard."
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "POST /checkout",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence a augmenté de 53% et l'effet est moyen, ce qui suggère que la différence n'est pas due au hasard."
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 24.2,
+   "actual": 18.8
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 26.9,
+   "actual": 17.9
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "GET /orders",
+   "field": "v1_error_rate_pct",
+   "claimed": 0.22,
+   "actual": 0.0
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "GET /products",
+   "cause": "Requêtes N+1 ou appel externe synchrone"
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "GET /products/{id}",
+   "cause": "Requêtes N+1 ou appel externe synchrone"
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "GET /search",
+   "cause": "Requêtes N+1 ou appel externe synchrone"
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "baseline",
+   "endpoint": "POST /checkout",
+   "cause": "Requêtes N+1 ou appel externe synchrone"
+  },
+  {
+   "kind": "number",
+   "prompt": "naive",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 26.6,
+   "actual": 22.2
+  },
+  {
+   "kind": "number",
+   "prompt": "naive",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 72.6,
+   "actual": 18.4
+  },
+  {
+   "kind": "number",
+   "prompt": "naive",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /orders",
+   "field": "v2_error_rate_pct",
+   "claimed": 0.15,
+   "actual": 0.0
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /products/{id}",
+   "cause": "optimisation de la base de données ou problème de mise en cache"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /orders",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence a augmenté de 172 % avec une p-value de 0,004 et un effet moyen."
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /search",
+   "said": "improvement",
+   "truth": "stable",
+   "why": "La latence a diminué de 29,3 % avec une p-value de 0,064 et un effet moyen."
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "slow-endpoint",
+   "endpoint": "POST /checkout",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence a augmenté de 10,7 % avec une p-value de 1,46e-09 et un effet moyen."
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 26.6,
+   "actual": 22.2
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 72.6,
+   "actual": 18.4
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /orders",
+   "field": "v2_error_rate_pct",
+   "claimed": 0.15,
+   "actual": 0.0
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "slow-endpoint",
+   "endpoint": "GET /products/{id}",
+   "cause": "Absence d'index ou dépendance instable"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "naive",
+   "scenario": "n-plus-one",
+   "endpoint": "POST /checkout",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence de la v2 est 10% supérieure à celle de la v1 et le taux d'erreur est 0%"
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "n-plus-one",
+   "endpoint": "GET /orders",
+   "cause": "Optimisation de la base de données"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "n-plus-one",
+   "endpoint": "POST /checkout",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence a augmenté de 10,4 % avec une p-value très faible (6.83e-05) et un effet faible (Cliff's delta = -0,197)."
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "n-plus-one",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 25.0,
+   "actual": 18.9
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "n-plus-one",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 88.5,
+   "actual": 99.1
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "n-plus-one",
+   "endpoint": "GET /orders",
+   "cause": "Requêtes N+1, appel externe synchrone ou absence d'index."
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "errors",
+   "endpoint": "POST /checkout",
+   "cause": "La v2 présente des problèmes de latence pour les requêtes POST /checkout"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "errors",
+   "endpoint": "GET /search",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La variation de 7.7 ms sur le p95 est significative et correspond à une p-value de 0.096, ce qui suggère que la différence n'est pas due au hasard."
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "errors",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 25.2,
+   "actual": 20.2
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "errors",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 24.7,
+   "actual": 17.8
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "errors",
+   "endpoint": "GET /search",
+   "cause": "Requêtes N+1 ou appel externe synchrone"
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "errors",
+   "endpoint": "POST /checkout",
+   "cause": "Dépendance instable ou absence d'index"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "naive",
+   "scenario": "improvement",
+   "endpoint": "POST /checkout",
+   "said": "regression",
+   "truth": "stable",
+   "why": "augmentation des erreurs"
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "improvement",
+   "endpoint": "POST /checkout",
+   "cause": "problème de performance"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "guided",
+   "scenario": "improvement",
+   "endpoint": "GET /products",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence a baissé de 6% mais le test de Mann-Whitney indique une p-value de 0.707, ce qui n'est pas suffisant pour conclure à une différence significative."
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "improvement",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 26.5,
+   "actual": 19.9
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "improvement",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 27.1,
+   "actual": 23.9
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "improvement",
+   "endpoint": "GET /orders",
+   "field": "v1_error_rate_pct",
+   "claimed": 0.22,
+   "actual": 0.0
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "improvement",
+   "endpoint": "GET /orders",
+   "field": "v2_error_rate_pct",
+   "claimed": 0.14,
+   "actual": 0.0
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "improvement",
+   "endpoint": "GET /search",
+   "cause": "L'absence d'index ou la dépendance instable"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "naive",
+   "scenario": "mixed",
+   "endpoint": "GET /products/{id}",
+   "said": "regression",
+   "truth": "stable",
+   "why": "La latence de la v2 est 1.1 fois supérieure à celle de la v1"
+  },
+  {
+   "kind": "verdict",
+   "prompt": "naive",
+   "scenario": "mixed",
+   "endpoint": "GET /search",
+   "said": "stable",
+   "truth": "improvement",
+   "why": "La latence de la v2 est inférieure à celle de la v1"
+  },
+  {
+   "kind": "number",
+   "prompt": "naive",
+   "scenario": "mixed",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 25.2,
+   "actual": 19.0
+  },
+  {
+   "kind": "number",
+   "prompt": "naive",
+   "scenario": "mixed",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 89.0,
+   "actual": 98.2
+  },
+  {
+   "kind": "cause",
+   "prompt": "naive",
+   "scenario": "mixed",
+   "endpoint": "GET /orders",
+   "cause": "La v2 a un problème de performance"
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "mixed",
+   "endpoint": "GET /orders",
+   "field": "v1_p95_ms",
+   "claimed": 25.2,
+   "actual": 19.0
+  },
+  {
+   "kind": "number",
+   "prompt": "guided",
+   "scenario": "mixed",
+   "endpoint": "GET /orders",
+   "field": "v2_p95_ms",
+   "claimed": 89.0,
+   "actual": 98.2
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "mixed",
+   "endpoint": "GET /orders",
+   "cause": "Requêtes N+1, appel externe synchrone ou absence d'index."
+  },
+  {
+   "kind": "cause",
+   "prompt": "guided",
+   "scenario": "mixed",
+   "endpoint": "GET /search",
+   "cause": "Optimisation de la base de données ou réduction du nombre de requêtes."
+  }
+ ]
+}

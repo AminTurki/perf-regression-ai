@@ -1,0 +1,7 @@
+{
+  "scenario": "slow-endpoint",
+  "description": "GET /products/{id} recalcule la note moyenne à chaque appel (~60 ms de plus).",
+  "users": 20,
+  "duration": "30s",
+  "executed_at": "2026-11-25T17:04:16+00:00"
+}

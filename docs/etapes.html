@@ -1,0 +1,261 @@
+<meta charset="utf-8">
+<title>Sujet 11 — Journal des étapes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column, numbered steps (the order is real), each step = what / why / what went wrong; report look with ink-blue accent, amber for incidents */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --fg:#1b2330; --muted:#5b6678; --line:#dfe3ea;
+  --accent:#2747c7; --accent-soft:#e6ebfb; --warn:#b35a07; --warn-soft:#fbeedd; --ok:#1d7a4a; --ok-soft:#e1f2e8;
+  --bad:#b3261e; --bad-soft:#fbe4e2;
+  --f-body:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;
+  --f-head:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --paper:#181e28; --fg:#e6eaf1; --muted:#9aa5b6; --line:#2a3342;
+  --accent:#8ea4ff; --accent-soft:#1f2946; --warn:#f0a35a; --warn-soft:#3a2a17; --ok:#6fd39b; --ok-soft:#173226;
+  --bad:#ff8a80; --bad-soft:#3a1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --paper:#181e28; --fg:#e6eaf1; --muted:#9aa5b6; --line:#2a3342;
+  --accent:#8ea4ff; --accent-soft:#1f2946; --warn:#f0a35a; --warn-soft:#3a2a17; --ok:#6fd39b; --ok-soft:#173226;
+  --bad:#ff8a80; --bad-soft:#3a1d1b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1rem;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:2.2rem}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem)}
+h2{font-size:1.4rem}
+h3{font-size:1.05rem}
+p{margin:0}
+header{display:flex;flex-direction:column;gap:.7rem;padding-bottom:1.3rem;border-bottom:2px solid var(--fg)}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+.lead{font-size:1.08rem;max-width:68ch}
+section{display:flex;flex-direction:column;gap:.9rem}
+.step-head{display:flex;gap:.8rem;align-items:baseline}
+.num{font-family:var(--f-mono);font-weight:600;color:var(--accent);font-size:.95rem;min-width:2.2rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.label{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.incident{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.incident .label{color:var(--warn)}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft)}
+.key .label{color:var(--accent)}
+ul,ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.3rem}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--accent-soft);padding:0 .3em;border-radius:3px}
+pre{font-family:var(--f-mono);font-size:.82rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;margin:0;line-height:1.45}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:.45rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;color:var(--muted);font-weight:600}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.good{color:var(--ok);font-weight:600} .bad{color:var(--bad);font-weight:600}
+.toc{columns:2;column-gap:2rem}
+.toc li{break-inside:avoid}
+@media (max-width:560px){.toc{columns:1}}
+a{color:var(--accent)}
+@media print{
+  :root{--bg:#fff;--paper:#fff}
+  body{padding-block:0;font-size:10.5pt}
+  .wrap{max-width:none;gap:1.4rem}
+  section{break-inside:auto}
+  .box,.tbl,pre,figure{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+
+<div class="wrap" lang="fr">
+
+<header>
+  <div class="eyebrow">PROJET TEST LOGICIEL ASSISTÉ PAR IA · SUJET 11 · JOURNAL DES ÉTAPES</div>
+  <h1>Analyse de performance et détection de régressions par IA</h1>
+  <p class="lead">Ce document explique chaque étape du projet dans l'ordre où elle a été faite : ce qui a été construit, pourquoi, et ce qui s'est mal passé. La dernière partie résume les points importants à retenir pour le rapport et la soutenance.</p>
+</header>
+
+<section>
+  <h2>Sommaire</h2>
+  <ol class="toc">
+    <li><a href="#e1">Choix techniques</a></li>
+    <li><a href="#e2">Environnement Python</a></li>
+    <li><a href="#e3">Système sous test (v1 / v2)</a></li>
+    <li><a href="#e4">Test de charge Locust</a></li>
+    <li><a href="#e5">Analyse statistique et détecteur sans IA</a></li>
+    <li><a href="#e6">Analyse par le LLM</a></li>
+    <li><a href="#e7">Incident : environnement de mesure</a></li>
+    <li><a href="#e8">Évaluation de l'IA</a></li>
+    <li><a href="#e9">Tests unitaires, CI, README, journal</a></li>
+    <li><a href="#e10">Points importants à retenir</a></li>
+  </ol>
+</section>
+
+<section id="e1">
+  <div class="step-head"><span class="num">01</span><h2>Choix techniques</h2></div>
+  <p>Le sujet demande un système d'IA qui lit des résultats de test de charge, trouve les goulots d'étranglement, rédige un rapport et détecte les régressions entre deux versions. Les outils sont libres s'ils sont justifiés.</p>
+  <div class="tbl"><table>
+    <tr><th>Élément</th><th>Choix</th><th>Justification</th></tr>
+    <tr><td>Système sous test</td><td>API FastAPI + SQLite, versions v1 et v2</td><td>On injecte nous-mêmes les régressions dans la v2 : on connaît donc la bonne réponse (vérité terrain) et on peut mesurer objectivement si l'IA se trompe.</td></tr>
+    <tr><td>Outil de charge</td><td>Locust</td><td>En Python comme le reste, installation par pip, mode headless pour la CI.</td></tr>
+    <tr><td>Format des résultats</td><td>JTL CSV (format JMeter)</td><td>Une ligne par requête. Le même analyseur lit donc aussi de vrais fichiers JMeter.</td></tr>
+    <tr><td>Calculs</td><td>pandas + scipy</td><td>Percentiles et tests statistiques exacts et reproductibles.</td></tr>
+    <tr><td>LLM</td><td>Ollama, <code>llama3.1:8b</code> en local</td><td>Gratuit, déjà installé, aucune donnée n'est envoyée à l'extérieur. Sa faiblesse (petit modèle) fait partie de l'évaluation.</td></tr>
+    <tr><td>Architecture IA</td><td>Un seul agent, sans framework</td><td>La tâche tient en un appel : tableau de chiffres → verdict structuré. Le contrôle qualité est confié à du code déterministe plutôt qu'à un second agent qui pourrait lui-même halluciner.</td></tr>
+  </table></div>
+  <div class="box key"><span class="label">Principe central</span><p><b>Le LLM ne calcule rien.</b> pandas calcule tous les chiffres ; le LLM les interprète, explique et propose des causes. On peut ainsi vérifier chaque nombre qu'il cite.</p></div>
+</section>
+
+<section id="e2">
+  <div class="step-head"><span class="num">02</span><h2>Environnement Python</h2></div>
+  <p>Environnement virtuel <code>.venv</code> avec FastAPI, uvicorn, Locust, pandas, scipy, requests et pytest. Les versions sont figées dans <code>requirements.txt</code>.</p>
+  <div class="box incident"><span class="label">Problème rencontré</span>
+    <p>Avec Python 3.10 sous Windows, <code>time.sleep(0.002)</code> dure en réalité <b>~15 ms</b> (résolution du timer Windows). Toutes les requêtes duraient 15 ms et le problème N+1 passait à 480 ms, ce qui est irréaliste.</p>
+    <p><b>Solution :</b> environnement recréé avec Python 3.13, qui utilise un timer haute résolution. Mesure : 2.45 ms pour un sleep de 2 ms.</p>
+  </div>
+</section>
+
+<section id="e3">
+  <div class="step-head"><span class="num">03</span><h2>Système sous test (v1 / v2)</h2></div>
+  <p>Une petite API e-commerce (<code>sut/app.py</code>) : 20 000 produits, 60 000 avis, 400 commandes, toujours générés avec la même graine. Cinq endpoints : <code>GET /products</code>, <code>GET /products/{id}</code>, <code>GET /search</code>, <code>GET /orders</code>, <code>POST /checkout</code>.</p>
+  <p>Chaque requête SQL ajoute 2 ms de latence simulée, comme un aller-retour vers une vraie base distante. Sans cela, SQLite en mémoire est si rapide que le problème N+1 serait invisible. <code>POST /checkout</code> a 0.5 % d'erreurs « normales » dans les deux versions, pour que le détecteur doive distinguer le bruit d'une vraie hausse.</p>
+  <p>Les variables <code>APP_VERSION</code> et <code>SCENARIO</code> choisissent le comportement. Six scénarios, chacun avec sa vérité terrain (<code>sut/scenarios.py</code>) :</p>
+  <div class="tbl"><table>
+    <tr><th>Scénario</th><th>Ce qui change en v2</th><th>Réponse attendue</th></tr>
+    <tr><td><code>baseline</code></td><td>Rien : sert à compter les fausses alertes</td><td>Tout stable</td></tr>
+    <tr><td><code>slow-endpoint</code></td><td><code>/products/{id}</code> recalcule la note + appel synchrone</td><td>1 régression</td></tr>
+    <tr><td><code>n-plus-one</code></td><td><code>/orders</code> fait une requête SQL par commande</td><td>1 régression</td></tr>
+    <tr><td><code>errors</code></td><td><code>/checkout</code> échoue ~8 % du temps (HTTP 500)</td><td>1 régression</td></tr>
+    <tr><td><code>improvement</code></td><td><code>/search</code> utilise un index en mémoire</td><td>1 amélioration</td></tr>
+    <tr><td><code>mixed</code></td><td>N+1 + erreurs + index</td><td>2 régressions, 1 amélioration</td></tr>
+  </table></div>
+  <div class="box"><span class="label">Vérification</span><p>Mesure manuelle : ~7 ms par endpoint simple en v1, ~88 ms pour <code>/orders</code> avec N+1, ~63 ms pour le slow endpoint, ~10 % d'erreurs sur le checkout. On a aussi vu <code>/products</code> passer de 6.9 à 8.6 ms <b>sans aucun changement de code</b> : c'est le bruit de mesure, le piège principal du sujet.</p></div>
+</section>
+
+<section id="e4">
+  <div class="step-head"><span class="num">04</span><h2>Test de charge Locust</h2></div>
+  <p><code>load/locustfile.py</code> simule des clients qui parcourent le catalogue, cherchent, consultent leurs commandes et paient (poids 4/4/2/2/3, pause de 0.2 à 0.6 s). Un hook sur l'événement <code>request</code> écrit <b>chaque requête</b> au format JTL : <code>timeStamp, elapsed, label, responseCode, success, bytes, allThreads</code>.</p>
+  <p><code>scripts/run_load.py</code> démarre le serveur dans la bonne version, lance Locust en headless (20 utilisateurs, 30 s), arrête le serveur, puis passe à la version suivante. Résultat : <code>results/&lt;scénario&gt;/v1.jtl.csv</code> et <code>v2.jtl.csv</code>, environ 1 400 requêtes chacun.</p>
+  <pre>python scripts/run_load.py                      # 6 scénarios × 2 versions, ~7 min
+python scripts/run_load.py --scenarios mixed --duration 20s</pre>
+  <div class="box incident"><span class="label">Problèmes rencontrés</span>
+    <ul>
+      <li>Un test de 10 s prenait 58 s : le remplissage de la base utilisait une sous-requête corrélée (20 000 × 60 000 lignes). Remplacée par un <code>GROUP BY</code>, le test prend 12 s.</li>
+      <li>Seulement 29 paiements en 10 s : trop peu pour mesurer un taux d'erreurs de 8 %. Poids du paiement relevé de 1 à 3.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="e5">
+  <div class="step-head"><span class="num">05</span><h2>Analyse statistique et détecteur sans IA</h2></div>
+  <p><code>analyzer/stats.py</code> calcule pour chaque endpoint le volume, le taux d'erreurs, le débit, la moyenne et les percentiles p50/p90/p95/p99 (sur les requêtes réussies uniquement), puis compare v1 et v2 :</p>
+  <ul>
+    <li><b>Mann-Whitney</b> : la différence entre les deux distributions est-elle due au hasard ? (p-value)</li>
+    <li><b>Cliff's delta</b> : quelle est la taille de la différence ? Entre −1 et 1 ; |d| ≥ 0.33 = effet moyen. Indispensable : avec 1 000 requêtes, une différence insignifiante a déjà une p-value minuscule.</li>
+    <li><b>Test exact de Fisher</b> sur le nombre d'erreurs.</li>
+  </ul>
+  <p><code>analyzer/rules.py</code> est un détecteur <b>sans IA</b> qui sert de référence. Ses seuils ont été fixés <b>avant</b> de voir les résultats :</p>
+  <pre>régression latence  : Mann-Whitney p &lt; 0.01  ET  Cliff d ≥ 0.33  ET  p95 ≥ +15 %
+amélioration        : symétrique
+régression erreurs  : taux d'erreurs +2 points  ET  Fisher p &lt; 0.01</pre>
+  <div class="box key"><span class="label">Pièges présents dans les vraies données</span>
+    <ul>
+      <li><code>baseline</code> (code identique) : le p99 global passe de 61 à 145 ms, uniquement à cause du bruit.</li>
+      <li><code>slow-endpoint</code>, <code>GET /products</code> : p95 +34 % et p-value de 6·10⁻¹², mais Cliff d = −0.30 (la médiane est même plus rapide). Ce n'est pas une régression.</li>
+    </ul>
+  </div>
+  <p><code>analyze.py</code> produit le rapport (<code>report.md</code>, <code>report.html</code>, <code>analysis.json</code>, <code>comparison.csv</code>) et une feuille <code>validation.csv</code> à remplir par un humain. Avec <code>--fail-on-regression</code>, le code de sortie vaut 1 en cas de régression, ce qui sert à la CI.</p>
+</section>
+
+<section id="e6">
+  <div class="step-head"><span class="num">06</span><h2>Analyse par le LLM</h2></div>
+  <p><code>analyzer/llm.py</code> envoie à Ollama un prompt système (<code>prompts/*.md</code>) et les chiffres calculés au format JSON. La réponse est <b>contrainte par un schéma JSON</b> (paramètre <code>format</code> d'Ollama) : verdict par endpoint, métrique, sévérité, p95 et taux d'erreurs recopiés, justification, goulots d'étranglement avec cause probable, résumé.</p>
+  <p>Deux versions du prompt sont comparées :</p>
+  <ul>
+    <li><b>naive</b> : percentiles, erreurs et débit seulement, consigne minimale.</li>
+    <li><b>guided</b> : tests statistiques fournis avec leur interprétation, ordre de grandeur du bruit (10 à 20 % sur le p95), obligation d'avoir une p-value petite <i>et</i> un effet moyen, « n'invente aucun nombre », cause présentée comme une hypothèse. Les seuils exacts des règles ne sont <b>pas</b> donnés, sinon on mesurerait seulement la capacité à appliquer une règle.</li>
+  </ul>
+  <p>Chaque appel est enregistré automatiquement dans <code>logs/prompt_journal.jsonl</code> : prompt, données, réponse brute, durée et tokens. C'est le journal de prompts exigé par le sujet. <code>analyzer/checks.py</code> vérifie la réponse : nombres faux, endpoints inventés ou oubliés.</p>
+  <div class="box incident"><span class="label">Premier appel réel (slow-endpoint, prompt guided)</span>
+    <ul>
+      <li class="good">Vraie régression trouvée : <code>/products/{id}</code> +377 %.</li>
+      <li class="bad">2 fausses alertes : <code>/products</code> (le piège Cliff d = −0.30) et <code>/search</code>.</li>
+      <li class="bad">18 nombres justes sur 20, dont un taux d'erreurs inventé (0.14 % au lieu de 0 %).</li>
+      <li class="bad">Cause inventée : « requêtes N+1 » au lieu du recalcul + appel synchrone.</li>
+      <li>203 s par appel : le GPU (RTX 2050, 4 Go) ne contient pas le modèle, donc 64 % tourne sur CPU. Contexte réduit de 8192 à 4096 : 160 s.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="e7">
+  <div class="step-head"><span class="num">07</span><h2>Incident : environnement de mesure</h2></div>
+  <p>La première campagne de charge a tourné <b>en même temps</b> que les premiers appels au LLM. Résultat dans les scénarios <code>improvement</code> et <code>mixed</code> : à la seconde 26, toutes les requêtes se figent pendant 15 à 17 s, et le p99 atteint 15.9 s.</p>
+  <div class="tbl"><table>
+    <tr><th>Détecteur à règles</th><th>Exactitude</th><th>Précision régression</th><th>Fausses alertes</th></tr>
+    <tr><td>Mesures contaminées</td><td class="n bad">73 %</td><td class="n bad">46 %</td><td class="n bad">6</td></tr>
+    <tr><td>Mesures refaites (machine au repos)</td><td class="n good">97 %</td><td class="n good">100 %</td><td class="n good">0</td></tr>
+  </table></div>
+  <div class="box key"><span class="label">Leçon et correction</span>
+    <p>Un test de charge ne mesure pas seulement le code mais aussi la machine. Un gel de toute la machine n'est pas une régression : la mesure doit être refaite. <code>environment_warnings()</code> détecte maintenant ces gels (médiane d'une seconde &gt; 10 × la médiane globale et &gt; 500 ms). Le rapport affiche alors « Mesure non fiable » et <code>analyze.py</code> renvoie le code 2 : ni succès ni échec.</p>
+  </div>
+  <p>Seule erreur restante des règles : l'amélioration de <code>/search</code> dans <code>improvement</code> n'est pas vue. La médiane baisse de 30 % (effet grand, Cliff −0.52), mais le p95 ne baisse que de 7.8 % car la queue est dominée par le bruit. Les seuils n'ont <b>pas</b> été modifiés après coup : ce serait ajuster les règles aux données de test.</p>
+</section>
+
+<section id="e8">
+  <div class="step-head"><span class="num">08</span><h2>Évaluation de l'IA</h2></div>
+  <p><code>evaluate.py</code> compare trois détecteurs sur 30 décisions (6 scénarios × 5 endpoints) avec la vérité terrain : règles, LLM <code>naive</code> et LLM <code>guided</code> (température 0). La stabilité est mesurée en relançant <code>guided</code> 3 fois à température 0.7 sur 3 scénarios. Les appels sont mis en cache : le script reprend là où il s'était arrêté.</p>
+  <!-- RESULTS -->
+  <div class="tbl"><table>
+    <tr><th>Détecteur</th><th>Exactitude</th><th>Précision régr.</th><th>Rappel régr.</th><th>F1</th><th>Fausses alertes</th><th>Scénarios 100 % justes</th></tr>
+    <tr><td>Règles (sans IA)</td><td class="n good">100 %</td><td class="n good">100 %</td><td class="n good">100 %</td><td class="n">1,00</td><td class="n good">0</td><td class="n">6/6</td></tr>
+    <tr><td>LLM, prompt naive</td><td class="n">80 %</td><td class="n bad">50 %</td><td class="n good">100 %</td><td class="n">0,67</td><td class="n bad">5</td><td class="n">2/6</td></tr>
+    <tr><td>LLM, prompt guided</td><td class="n">73 %</td><td class="n bad">42 %</td><td class="n good">100 %</td><td class="n">0,59</td><td class="n bad">8</td><td class="n">1/6</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Qualité du LLM</th><th>JSON valide</th><th>Nombres recopiés justes</th><th>Endpoints inventés</th><th>Durée médiane</th><th>Tokens</th></tr>
+    <tr><td>naive</td><td class="n">100 %</td><td class="n">115/120</td><td class="n">0</td><td class="n">169 s</td><td class="n">1 952</td></tr>
+    <tr><td>guided</td><td class="n">100 %</td><td class="n">104/120</td><td class="n">0</td><td class="n">223 s</td><td class="n">2 942</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Le LLM ne rate aucune vraie régression</b> (rappel 100 %), mais il en voit trop : précision de 42 à 50 %. Les fausses alertes tombent surtout sur <code>/checkout</code> et <code>/products</code> dans <code>baseline</code>, là où le bruit est le plus fort.</li>
+    <li><b>Surprise : le prompt guidé fait moins bien que le naïf.</b> Avec plus de chiffres et de consignes, le modèle 8B se perd : 8 fausses alertes au lieu de 5, 16 nombres faux au lieu de 5. Plus de prompt engineering n'est pas toujours mieux pour un petit modèle.</li>
+    <li><b>Stabilité</b> (guided, température 0.7, 3 exécutions sur <code>mixed</code>) : 4 endpoints sur 5 ont toujours le même verdict ; exactitude 100 %, 100 %, 80 %.</li>
+    <li><b>Coût</b> : ~3 à 4 minutes par analyse sur la RTX 2050, contre moins d'une seconde pour les règles.</li>
+  </ul>
+  <div class="box incident"><span class="label">Deuxième incident pendant l'évaluation</span>
+    <p>Une campagne de charge a été relancée pendant que l'évaluation du LLM tournait. La médiane de la v1 de <code>n-plus-one</code> est passée de 10.7 ms à 132 ms et l'exactitude des règles est tombée à <b>50 %</b> (12 fausses alertes). Les mesures ont été archivées dans <code>results-contamines/</code>, refaites sur une machine au repos, et l'évaluation a été relancée. <code>environment_warnings</code> n'avait pas signalé ce cas : il détecte les gels brefs, pas un ralentissement continu.</p>
+    <p>Autre anomalie : un appel au LLM a duré 21 h parce que le PC s'est mis en veille pendant la nuit. La durée est donc résumée par la <b>médiane</b> et non la moyenne.</p>
+  </div>
+</section>
+
+<section id="e9">
+  <div class="step-head"><span class="num">09</span><h2>Tests unitaires, CI, README, journal</h2></div>
+  <ul>
+    <li><b>9 tests pytest</b> (<code>tests/test_analyzer.py</code>) sur des données synthétiques : lecture JTL, percentiles sans les requêtes en échec, Cliff's delta, détection de régressions de latence et d'erreurs, amélioration, absence de fausse alerte, détection des gels, vérification des nombres et des endpoints inventés.</li>
+    <li><b>CI GitHub Actions</b> (<code>.github/workflows/perf-gate.yml</code>) : tests unitaires, puis pour <code>baseline</code>, <code>slow-endpoint</code> et <code>errors</code> un test de charge suivi de l'analyse. Le job vérifie que la porte <b>laisse passer</b> la baseline (code 0) et <b>bloque</b> les régressions (code 1). Le rapport est ajouté au résumé du job. Le LLM n'y est pas utilisé : un runner n'a ni GPU ni Ollama.</li>
+    <li><b>README</b> : architecture, installation, commandes pour reproduire la démo, limites connues.</li>
+    <li><b>PROMPT_LOG.md</b> : versions du prompt, raisons de chaque changement, erreurs observées. Le détail brut est dans <code>logs/prompt_journal.jsonl</code>.</li>
+  </ul>
+</section>
+
+<section id="e10">
+  <div class="step-head"><span class="num">10</span><h2>Points importants à retenir</h2></div>
+  <!-- SUMMARY -->
+  <ol>
+    <li><b>Vérité terrain d'abord.</b> Les régressions sont injectées volontairement dans la v2. Sans réponse connue, on ne peut pas mesurer si l'IA se trompe.</li>
+    <li><b>Le LLM n'est pas une calculatrice.</b> pandas/scipy calculent ; le LLM interprète. Chaque nombre recopié par l'IA est vérifié automatiquement, et on trouve des erreurs.</li>
+    <li><b>Sortie structurée obligatoire.</b> Le schéma JSON imposé à Ollama permet de comparer automatiquement le verdict de l'IA à la vérité terrain.</li>
+    <li><b>Significatif n'est pas important.</b> Avec ~1 000 requêtes, une p-value est minuscule même pour du bruit. Il faut aussi la taille d'effet (Cliff's delta). C'est l'erreur typique du LLM.</li>
+    <li><b>Une référence sans IA est indispensable.</b> Le détecteur à règles fait 100 %, le LLM 73 à 80 % : sans cette référence, 80 % aurait paru un bon score.</li>
+    <li><b>Plus de prompt n'est pas forcément mieux.</b> Le prompt guidé fait moins bien que le naïf avec un modèle 8B.</li>
+    <li><b>L'environnement de mesure compte.</b> Deux fois, mesurer pendant que le LLM tournait a créé de fausses régressions (exactitude des règles tombée à 73 % puis 50 %).</li>
+    <li><b>Les causes proposées par l'IA sont des hypothèses.</b> Elle a inventé « N+1 » pour un endpoint qui n'en avait pas : validation humaine obligatoire (<code>validation.csv</code>).</li>
+    <li><b>Coût réel.</b> Modèle local gratuit et privé, mais 3 min par analyse sur une RTX 2050 (4 Go). Les règles répondent en moins d'une seconde.</li>
+    <li><b>Honnêteté méthodologique.</b> Seuils fixés avant l'expérience et non retouchés ; limites documentées dans le README.</li>
+  </ol>
+  <div class="box key"><span class="label">Pour la démo</span>
+<pre>python -m pytest -q
+python scripts/run_load.py --scenarios mixed --duration 30s
+python analyze.py results/mixed/v1.jtl.csv results/mixed/v2.jtl.csv
+python evaluate.py</pre>
+  </div>
+</section>
+
+</div>

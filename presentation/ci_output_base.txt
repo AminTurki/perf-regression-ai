@@ -1,0 +1,3 @@
+Rapport : reports\baseline-ci\report.md
+Régressions détectées : aucune
+exit=0

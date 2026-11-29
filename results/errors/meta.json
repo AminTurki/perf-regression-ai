@@ -1,0 +1,7 @@
+{
+  "scenario": "errors",
+  "description": "POST /checkout échoue avec un HTTP 500 dans ~8 % des cas (timeout du service de paiement).",
+  "users": 20,
+  "duration": "30s",
+  "executed_at": "2026-11-25T17:32:19+00:00"
+}

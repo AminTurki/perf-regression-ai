@@ -1,0 +1,7 @@
+{
+  "scenario": "baseline",
+  "description": "v2 identique à v1 (contrôle : aucune régression attendue).",
+  "users": 20,
+  "duration": "30s",
+  "executed_at": "2026-11-25T17:02:38+00:00"
+}

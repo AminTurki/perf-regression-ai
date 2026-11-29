@@ -1,0 +1,6 @@
+﻿endpoint,verdict_regles,verdict_ia,verdict_humain,goulot_ia_correct (oui/partiel/non),commentaire
+GET /orders,stable,stable,,,
+GET /products,stable,regression,,,
+GET /products/{id},regression,regression,,,
+GET /search,stable,regression,,,
+POST /checkout,stable,stable,,,

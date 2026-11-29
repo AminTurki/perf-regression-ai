@@ -1,0 +1,3 @@
+Rapport : reports\mixed-ci\report.md
+Régressions détectées : GET /orders, POST /checkout
+exit=1
