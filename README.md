@@ -7,6 +7,16 @@ compare deux versions d'une application, détecte les régressions, identifie le
 rédige un rapport. L'IA (LLM local via Ollama) interprète des chiffres calculés de façon déterministe ;
 ses conclusions sont vérifiées automatiquement puis validées par un humain.
 
+## Livrables
+
+| | |
+|---|---|
+| Vidéo de démonstration (2 min) | [`docs/demo-2min.mp4`](docs/demo-2min.mp4) |
+| Présentation | [`presentation/Sujet11_Presentation.pptx`](presentation/Sujet11_Presentation.pptx) |
+| Explication des étapes | [`docs/etapes.pdf`](docs/etapes.pdf) |
+| Journal de prompts | [`PROMPT_LOG.md`](PROMPT_LOG.md) · `logs/prompt_journal.jsonl` |
+| Résultats de l'évaluation | [`reports/evaluation/evaluation.md`](reports/evaluation/evaluation.md) |
+
 ## Architecture
 
 ```
